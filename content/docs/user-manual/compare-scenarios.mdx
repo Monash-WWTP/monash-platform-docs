@@ -1,0 +1,70 @@
+---
+title: "Compare scenarios"
+description: "Select 2 to 4 completed runs, choose a reference, check that the runs are comparable, and read the differences."
+sourceRevision: 64c91444a804202f5a524da203b3b2d800d582d1
+lastVerified: 2026-11-24
+---
+
+Comparison puts runs side by side and shows how each differs from a **reference** run you choose.
+
+## Steps
+
+<Steps>
+<Step>
+
+### Open "Compare scenarios"
+
+In the research sandbox, click **Compare scenarios** at the top right.
+
+</Step>
+<Step>
+
+### 1. Choose completed runs
+
+Tick **2 to 4** runs. Only each scenario's **latest** run is listed. To pick different runs, click **Clear selected runs**.
+
+<Shot src="/images/manual/web/ws-20-compare-selected.webp" alt="Two runs ticked" />
+
+</Step>
+<Step>
+
+### 2. Choose a reference
+
+Under **Baseline for result differences**, choose the run everything is compared against, usually your Baseline.
+
+<Shot src="/images/manual/web/ws-28-compare-ok.webp" alt="Reference chosen" />
+
+</Step>
+<Step>
+
+### 3. Check run identity and changed inputs
+
+Each run lists its model version, simulated period and artifact. Below that, every **input that changed** is listed, for example *Demand change (%) 0 → 20* and the added maintenance event.
+
+<Shot src="/images/manual/web/ws-29-compare-identity.webp" alt="Run identity and changed inputs" />
+
+</Step>
+<Step>
+
+### 4. Inspect result differences
+
+The table shows each metric for every run. **Δ** is the difference from the reference. Percentages use percentage points (pp).
+
+<Shot src="/images/manual/web/ws-30-compare-differences.webp" alt="Result differences table" />
+
+Below it, **Illustrative effluent overlay** draws all runs on one chart. Use the **Metric** dropdown to switch parameter.
+
+<Shot src="/images/manual/web/ws-31-compare-overlay.webp" alt="Illustrative effluent overlay chart" />
+
+</Step>
+</Steps>
+
+## "Runs must cover exactly the same ordered observation dates"
+
+You will see this red box when the selected runs cover different dates, most often because one used **3 Months** and the other **1 Month**.
+
+<Shot src="/images/manual/web/ws-21-compare-reference.webp" alt="Error: Runs must cover exactly the same ordered observation dates" />
+
+**Fix:** open the odd scenario under **Run results**, set the same **start date** and **horizon** as the reference, click **2. Run Simulation**, then come back and compare again.
+
+Differences describe **model outputs**, not proven effects at the real plant.

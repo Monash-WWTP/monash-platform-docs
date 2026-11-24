@@ -1,0 +1,197 @@
+---
+title: "Administration: edit the digital twin"
+description: "Give and remove permissions, create and edit plants (capacity, equipment, thresholds, emission factors), create and edit stations, and read the change history and service status."
+sourceRevision: 64c91444a804202f5a524da203b3b2d800d582d1
+lastVerified: 2026-11-24
+---
+
+Administration is where you **edit the digital twin**. Every change needs a **Change reason**, creates an audit record, and, for plants, a new numbered **revision**. Earlier runs and revisions are never changed.
+
+You need the **Platform administrator** permission and an operator sign-in. The first administrator is created by the server owner. See [Technical reference](/docs/user-manual/technical-reference#first-administrator).
+
+Open it from **Administration** in the top bar. There are five tabs: **Users**, **Plants**, **Stations**, **History** and **Status**. **Review reports** links to [Publication review](/docs/user-manual/publication-review).
+
+<Shot src="/images/manual/web/adm-01-users.webp" alt="Platform administration, Users tab" />
+
+## Users and permissions
+
+### Give someone a permission
+
+<Steps>
+<Step>
+
+On **Users**, type the person's **email or account ID** and click **Search**. They must have [created an account](/docs/user-manual/accounts) first.
+
+</Step>
+<Step>
+
+Click **Edit permissions** next to them.
+
+<Shot src="/images/manual/web/adm-02-user-search.webp" alt="User search result with Edit permissions outlined" />
+
+</Step>
+<Step>
+
+Tick or untick the permissions:
+
+- **Submit own reports**
+- **Respond to citizen reports**
+- **Review reports**
+- **Read monitoring data**
+- **Run research scenarios**
+
+<Shot src="/images/manual/web/adm-03-user-edit.webp" alt="Permissions form with five checkboxes and Change reason" />
+
+</Step>
+<Step>
+
+Type a **Change reason** (for example *"Approved by project lead"*) and click **Save permissions**.
+
+<Shot src="/images/manual/web/adm-04-perm-filled.webp" alt="Read monitoring data ticked, reason typed, Save permissions outlined" />
+
+</Step>
+<Step>
+
+You will see **"Permissions saved. Affected browser sessions were revoked."** The person must **sign in again** to get the new access.
+
+<Shot src="/images/manual/web/adm-05-perm-saved.webp" alt="Permissions saved message" />
+
+</Step>
+</Steps>
+
+To **remove** access, untick the permission and save with a reason.
+
+<Callout type="info" title="What you cannot do here">
+You cannot make someone a **Platform administrator**, change your own permissions, reset passwords or disable an account. Those are done by the server owner or in the identity service.
+</Callout>
+
+## Plants
+
+A plant record is the core of the twin. The research model reads its capacity, equipment, screening thresholds and emission factors.
+
+### Create a plant
+
+<Steps>
+<Step>
+
+Click the **Plants** tab. Existing plants are listed at the top. The **Create plant** form is below.
+
+<Shot src="/images/manual/web/adm-06-plants-list.webp" alt="Plants tab with plant list and Create plant form" />
+
+</Step>
+<Step>
+
+Fill in the identity boxes:
+
+| Box | What to type |
+| --- | --- |
+| **Plant code** | The plant's code. **Use the same code as its monitoring station** (for example `PTG248`) so monitoring links to the research sandbox |
+| **Plant name** | Full name |
+| **Latitude / Longitude** | Decimal degrees, for example 3.0659604 / 101.6280473 |
+| **Design capacity (MLD)** | The design figure in million litres per day |
+| **Process label** | For example SBR |
+| **Status** | unknown, operational or maintenance |
+| **Description** | Short free text |
+
+</Step>
+<Step>
+
+**Equipment:** click **Add equipment** once per unit. Choose **Unit type** (pump, aeration or clarifier), type an **Equipment name**, and set **Availability (%)**, the normal availability used by the model. Use **Remove equipment N** to delete a row.
+
+</Step>
+<Step>
+
+**Screening thresholds (optional):** click **Add threshold**, then choose a **Metric** (bod, cod, tss, ammonia, nitrate, phosphorus, turbidity). The **Unit** fills in by itself. Type the **Threshold** value, a **Source reference** and the **Applicability**. These thresholds are for screening only and **do not establish legal compliance**.
+
+</Step>
+<Step>
+
+**Emission factors:** check **Methane (kg CH4/kg BOD5)** and **Nitrous oxide (kg N2O-N/kg N)**, then type the **Source reference** and **Applicability**. Both are required.
+
+</Step>
+<Step>
+
+Type a **Change reason** and click **Save plant**. The page shows *"Plant configuration saved as a new revision. Existing runs were retained."* and lists the plant as **Revision 1**.
+
+</Step>
+</Steps>
+
+### Edit a plant
+
+<Steps>
+<Step>
+
+On **Plants**, click **Edit plant**.
+
+<Shot src="/images/manual/web/adm-06-plants-list.webp" alt="Edit plant outlined" />
+
+</Step>
+<Step>
+
+The form opens with the current values. Change what you need. In this example **Design capacity** goes from 2.5 to 3 MLD, and the second equipment row becomes **aeration**.
+
+<Shot src="/images/manual/web/adm-07-plant-edit.webp" alt="Edit plant form" />
+<Shot src="/images/manual/web/adm-08-plant-edit-equipment.webp" alt="Equipment rows being edited" />
+
+</Step>
+<Step>
+
+Type a **Change reason** and click **Save plant**.
+
+<Shot src="/images/manual/web/adm-09-plant-edit-reason.webp" alt="Change reason and Save plant" />
+
+</Step>
+<Step>
+
+The plant now shows **Revision 2**.
+
+<Shot src="/images/manual/web/adm-10-plant-rev2.webp" alt="Plant list showing Revision 2, 3 MLD" />
+
+</Step>
+</Steps>
+
+What happens after an edit:
+
+- **New** runs use the new values. **Old** runs keep the values they were run with.
+- If a scenario sets its own equipment availability, the scenario value wins over the plant baseline.
+- If someone else saved the plant while you were editing, your save is **rejected** so you don't overwrite their change. Your text stays on screen. Click **Discard edits and reload**, check their change, and edit again.
+
+## Stations
+
+Stations are monitoring sampling points. Here you only edit their **description**. Laboratory samples and import history cannot be changed here.
+
+### Edit a station
+
+1. Click the **Stations** tab, then **Edit station**.
+2. Change **Station name**, **Category**, **Process label**, **Latitude** or **Longitude**. The **Station code** cannot be changed.
+3. Type a **Change reason** and click **Save station**.
+
+<Shot src="/images/manual/web/adm-11-stations.webp" alt="Stations tab with Edit station outlined" />
+<Shot src="/images/manual/web/adm-12-station-edit.webp" alt="Edit PTG248 form" />
+<Shot src="/images/manual/web/adm-14-station-saved.webp" alt="Station saved" />
+
+### Create a station
+
+1. Scroll to **Create station**.
+2. Fill **Station code**, **Station name**, **Category**, **Process label**, **Latitude** and **Longitude**.
+3. Type a **Change reason** and click **Save station**.
+
+<Shot src="/images/manual/web/adm-15-station-create.webp" alt="Create station form filled with DEMO001" />
+<Shot src="/images/manual/web/adm-16-station-created.webp" alt="New station listed" />
+
+## History
+
+**History** lists every administrative change, newest first: what changed, when, and who did it. Click **View change details** to see the **reason** and the previous and new values.
+
+<Shot src="/images/manual/web/adm-17-history.webp" alt="History list" />
+<Shot src="/images/manual/web/adm-19-history-detail.webp" alt="History change details expanded" />
+
+History never shows citizen notes, photos, passwords or secrets.
+
+## Status
+
+**Status** shows whether the platform's parts are working: **Environment**, **Database**, **Storage**, **Identity**, plus the model version and its decision-use policy. Click **Refresh status** to check again.
+
+<Shot src="/images/manual/web/adm-18-status.webp" alt="Service status: database, storage and identity ready" />
+
+"Ready" means the service answers right now. It does not mean backups, recovery or scientific validation have been tested.

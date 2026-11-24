@@ -1,0 +1,69 @@
+---
+title: "Troubleshooting and known issues"
+description: "What to do when sign-in loops, a page says 'Sign in to continue', a comparison is refused, or a form will not save."
+sourceRevision: 64c91444a804202f5a524da203b3b2d800d582d1
+lastVerified: 2026-11-24
+---
+
+## Quick answers
+
+| You see | What it means | What to do |
+| --- | --- | --- |
+| **Sign in to continue**, **Scenarios could not be loaded**, **Status unavailable**, **Retry run** | Your operator verification ran out (about 10 minutes) | Click **Verify MFA** or **Sign in**, enter a new 6-digit code, then click the **Retry** button |
+| **Username is already taken** | Someone already has that username | Pick another username |
+| No confirmation email | Delayed or in spam | Wait 5 minutes, check spam, click **Resend Email**. Links expire after 30 minutes |
+| **Runs must cover exactly the same ordered observation dates** | The runs have different start dates or horizons | Rerun one scenario with the same start date and horizon. See [Compare](/docs/user-manual/compare-scenarios#runs-must-cover-exactly-the-same-ordered-observation-dates) |
+| **Give the scenario a name first.** | Scenario Name is empty | Type a name |
+| **Demand change must be between −100% and +100%.** | Value out of range | Fix the number |
+| **This case changed…** | Someone else updated the case | Read the history, click **I reviewed the updated case**, resubmit |
+| Inspection will not save | **Inspected at** is in the future, or a box is empty | Use a past time and fill every box |
+| **Permissions saved. Affected browser sessions were revoked.** | Normal after a permission change | That person signs in again |
+| Plant or station save rejected | Someone else saved it first | Click **Discard edits and reload**, review, edit again |
+| **No linked treatment plant. Research is unavailable…** | No plant has the station's code | An administrator creates a plant with the same **Plant code** |
+| App: **Location unavailable** | GPS is off or not allowed | Turn on location, or tap the map to choose |
+| App: **Account settings unavailable** | No connection, or the service is down | Check internet and try again |
+| App: **AR preview is unavailable in this build** | The phone has no AR support | Continue the report normally |
+
+## Known issues found while writing this manual
+
+These issues were reproduced in local staging on 24 November 2026 and are recorded for the development team.
+
+### Operator sign-in returns to the login page in a loop
+
+**Symptom:** after the password and 6-digit code, the browser goes back to *"Operator sign-in — Email or Username"* again and again.
+
+**Cause:** the operator login asks the identity service (authentik 2026.8.3) to force a fresh login (`prompt=login`). With this identity-service version, the fresh login is not recognised and it asks again.
+
+**Workaround for users:** none reliable today. Report it to the platform team.
+
+**Fix (developers):** re-qualify `prompt=login` handling against the pinned authentik version, or enforce re-authentication with `max_age` / the operator flow's MFA stage instead. Retest operator sign-in from a clean browser.
+
+### Invalid next URL after confirming email
+
+**Symptom:** after clicking **Continue** on the confirmation page: *"Request has been denied. Invalid next URL."*
+
+**Effect:** none. **The account is confirmed.**
+
+**What to do:** go to the website and sign in.
+
+### Permission denied on MFA & account sessions
+
+**Symptom:** a citizen account clicking **MFA & account sessions** ends on *"Interface can only be accessed by internal users."*
+
+**What to do:** use **Sign out all devices** to end sessions. Operators set up their authenticator during [operator sign-in](/docs/user-manual/operator-sign-in).
+
+### A new scenario defaults to 3 Months
+
+If your baseline used 1 Month, a scenario created with **+ New** is not comparable until you change it to 1 Month. Check the horizon before you run.
+
+### The default influent flow ignores plant capacity
+
+The default **Flow (MLD)** is 6. On small plants this gives capacity utilisation above 100%. Set Flow yourself.
+
+### Deleting a scenario has no confirmation
+
+Clicking the bin icon deletes the scenario immediately.
+
+### App: "Account settings unavailable" stays after sign-out
+
+The message remains on the Account tab after **Sign out**. It does not mean anything is wrong. Reopen the app to clear it.

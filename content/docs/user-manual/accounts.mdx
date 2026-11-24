@@ -1,0 +1,164 @@
+---
+title: "Create and manage your account"
+description: "Register, confirm your email, sign in, change your profile, email or password, and sign out everywhere."
+sourceRevision: 64c91444a804202f5a524da203b3b2d800d582d1
+lastVerified: 2026-11-24
+---
+
+One Monash Water account works on the website, in the CitizenFlood app and on the operator dashboard. You only create it once.
+
+## Create an account
+
+<Steps>
+<Step>
+
+### Open the Account page
+
+Go to the website and click **Account** at the top right.
+
+<Shot src="/images/manual/web/pub-01-landing-account.webp" alt="Website home page with the Account button outlined" />
+
+</Step>
+<Step>
+
+### Click "Create account"
+
+<Shot src="/images/manual/web/acc-01-account-page.webp" alt="Your account page with Sign in and Create account links" />
+
+</Step>
+<Step>
+
+### Fill in the four boxes
+
+The secure sign-up page opens. Fill in:
+
+- **Username**: a short name with no spaces, for example `jane-tan`. Other people do not see it.
+- **Email**: an address you can open now. The confirmation link is sent here.
+- **Password (at least 12 characters)**: use a long, unique password.
+- **Repeat password**: type the same password again.
+
+Click **Continue**.
+
+<Shot src="/images/manual/web/acc-03-register-filled.webp" alt="Create your account form filled with demo values" />
+
+If you see **"Username is already taken"**, choose another username and click **Continue** again.
+
+</Step>
+<Step>
+
+### Check your inbox
+
+The page now says **"Check your Inbox for a verification email."** Leave it open.
+
+<Shot src="/images/manual/web/acc-04-check-email.webp" alt="Check your Inbox for a verification email, with a Resend Email button" />
+
+No email after 5 minutes? Check your spam folder, then click **Resend Email**.
+
+</Step>
+<Step>
+
+### Click "Confirm account" in the email
+
+The email is titled **"Verify your Monash Water account"**. The link expires after **30 minutes**.
+
+<Shot src="/images/manual/web/acc-05-email.webp" alt="Confirm your Monash Water account email with a Confirm account button" />
+
+</Step>
+<Step>
+
+### Click "Continue"
+
+<Shot src="/images/manual/web/acc-06-confirm.webp" alt="Continue to confirm this email address" />
+
+Your account is now confirmed.
+
+<Callout type="warn" title="Known issue: 'Request has been denied. Invalid next URL'">
+In the current staging build, the page after **Continue** may say *"Request has been denied. Invalid next URL"*. **Your account is still confirmed.** Close the page, open the website again and [sign in](#sign-in). See [Troubleshooting](/docs/user-manual/troubleshooting#invalid-next-url-after-confirming-email).
+</Callout>
+
+<Shot src="/images/manual/web/acc-07-after-confirm.webp" alt="Request has been denied, Invalid next URL message" caption="What the known issue looks like. Ignore it and sign in." />
+
+</Step>
+</Steps>
+
+## Sign in
+
+<Steps>
+<Step>
+
+On the **Account** page, click **Sign in**.
+
+<Shot src="/images/manual/web/acc-08-sign-in-link.webp" alt="Sign in link outlined on the Account page" />
+
+</Step>
+<Step>
+
+Type your **email or username** and click **Log in**.
+
+<Shot src="/images/manual/web/acc-09-signin-user.webp" alt="Sign in page with the email filled in" />
+
+</Step>
+<Step>
+
+Type your **password** and click **Continue**.
+
+<Shot src="/images/manual/web/acc-10-signin-password.webp" alt="Password step of sign in" />
+
+</Step>
+<Step>
+
+You are back on **Your account**, and your email is shown at the top.
+
+<Shot src="/images/manual/web/acc-11-account-signed-in.webp" alt="Your account page showing the signed-in email and settings links" />
+
+</Step>
+</Steps>
+
+Forgot your password? On the sign-in page, click **Forgot username or password?** and follow the email.
+
+## Change your profile, email or password
+
+All account settings open on the secure identity page. For safety, **you will be asked for your password again** first. That is normal.
+
+<Shot src="/images/manual/web/acc-12-account-links.webp" alt="Account settings links: Profile, Change email, Change password, MFA and account sessions, Sign out all devices" />
+
+| Link | What it does |
+| --- | --- |
+| **Profile** | Change your optional display name |
+| **Change email** | Move your account to a new email address. A confirmation email is sent to the new address |
+| **Change password** | Set a new password (at least 12 characters) |
+| **MFA & account sessions** | Authenticator settings and active sessions (see the known issue below) |
+| **Sign out all devices** | Ends every session on every phone and computer. Use it if you lost a device |
+
+<Steps>
+<Step>
+
+Click the link you need, for example **Profile**. Enter your password and click **Continue**.
+
+<Shot src="/images/manual/web/acc-13-profile.webp" alt="Edit profile asks for the password again" />
+
+</Step>
+<Step>
+
+Make the change and click **Continue**. Here is the **Change password** form:
+
+<Shot src="/images/manual/web/acc-15b-password-form.webp" alt="Change password form with New password and Repeat new password" />
+
+</Step>
+<Step>
+
+Go back to the website. Click **Retry settings** on the Account page if the page does not refresh by itself.
+
+</Step>
+</Steps>
+
+<Callout type="warn" title="Known issue: MFA & account sessions for citizen accounts">
+For ordinary citizen accounts, **MFA & account sessions** currently ends on *"Permission denied. Interface can only be accessed by internal users."* Use **Sign out all devices** to end sessions. See [Troubleshooting](/docs/user-manual/troubleshooting#permission-denied-on-mfa--account-sessions).
+</Callout>
+
+## Sign out
+
+- **This browser only:** on the dashboard, click **Sign out** in the "Signed in as …" box.
+- **Every device:** on the Account page, click **Sign out all devices**.
+
+<Shot src="/images/manual/web/acc-17-signout-all.webp" alt="Sign out all devices link outlined" />

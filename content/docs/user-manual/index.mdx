@@ -1,0 +1,70 @@
+---
+title: "Start here"
+description: "A plain-language, screenshot-by-screenshot manual for using and editing the Monash Water digital twin: website, CitizenFlood app and operator dashboard."
+sourceRevision: 64c91444a804202f5a524da203b3b2d800d582d1
+lastVerified: 2026-11-24
+---
+
+This manual shows **every operation** in the Monash Water platform, one click at a time. Each step has a screenshot. A red box in a screenshot marks the thing you click or type into.
+
+You do not need to read it all. Find your role below and go straight to your pages.
+
+## What is the "digital twin"?
+
+The platform keeps a digital copy of each wastewater treatment plant. It has four parts:
+
+| Part | What it holds | Who changes it |
+| --- | --- | --- |
+| **Plant record** | Name, location, design capacity, equipment, screening thresholds and emission factors | Platform administrators ([Administration](/docs/user-manual/administration)) |
+| **Monitoring record** | Historical laboratory samples for each station | Imported data. Nobody edits samples through the website |
+| **Research sandbox** | "What if?" scenarios run through the illustrative model | Operators with the research permission ([Research sandbox](/docs/user-manual/research-sandbox)) |
+| **Community observations** | Reports sent by citizens from the CitizenFlood app | Citizens send them. Operators respond and reviewers publish them |
+
+To **use** the twin, read monitoring records and run scenarios. To **edit** the twin, change the plant record in Administration. Every edit makes a new numbered revision, and old revisions and old runs are never overwritten.
+
+<Callout type="warn" title="Model results are not decisions">
+The simulation model (`effluent_v1` 1.4.1) is **illustrative and unvalidated**. Never use its numbers for plant operation, regulatory reporting or compliance decisions. The website says "Decision use: Not permitted" on every result for this reason.
+</Callout>
+
+## Pick your role
+
+<Cards>
+  <Card title="Citizen (member of the public)" href="/docs/user-manual/accounts">Create an account, then report water observations with the CitizenFlood app.</Card>
+  <Card title="CitizenFlood app user" href="/docs/user-manual/mobile-app">Report flooding, rain, water appearance and measurements from your phone.</Card>
+  <Card title="Operator: first sign-in" href="/docs/user-manual/operator-sign-in">Set up your authenticator app and open the dashboard.</Card>
+  <Card title="Operator: monitoring" href="/docs/user-manual/monitoring">Find a plant and read its laboratory record.</Card>
+  <Card title="Researcher: scenarios" href="/docs/user-manual/research-sandbox">Create, run, edit and delete scenarios.</Card>
+  <Card title="Researcher: comparisons" href="/docs/user-manual/compare-scenarios">Compare two to four runs side by side.</Card>
+  <Card title="Responder: citizen reports" href="/docs/user-manual/operations-reports">Acknowledge, assign, inspect, act on and close reports.</Card>
+  <Card title="Reviewer: publication" href="/docs/user-manual/publication-review">Approve or reject what appears on the public map.</Card>
+  <Card title="Administrator: edit the twin" href="/docs/user-manual/administration">Manage permissions, plants, stations, history and status.</Card>
+  <Card title="Something went wrong" href="/docs/user-manual/troubleshooting">Known problems and what to do.</Card>
+  <Card title="Technical reference" href="/docs/user-manual/technical-reference">Permissions, API calls, data rules and how these screenshots were made.</Card>
+</Cards>
+
+## Who can do what
+
+Your access depends on the **permissions** an administrator gives your account. Registering never grants operator permissions.
+
+| Permission shown in Administration | What it unlocks | Needs authenticator (MFA)? |
+| --- | --- | --- |
+| Submit own reports | Send reports from CitizenFlood and see your own reports | No |
+| Read monitoring data | Monitoring map and laboratory records | Yes, for operator pages |
+| Run research scenarios | Research sandbox: create, run, compare, delete scenarios | Yes |
+| Respond to citizen reports | Operations reports | Yes |
+| Review reports | Publication review (approve or reject for the public map) | Yes |
+| Platform administrator | Administration: users, plants, stations, history, status. Only the server owner can grant this | Yes |
+
+## The three addresses you will use
+
+| What | Address today | Notes |
+| --- | --- | --- |
+| Website and dashboard | `https://monash-water-platform.vercel.app` | Public pages, `/account`, and `/dashboard` for operators |
+| This manual | `https://monash-platform-docs.vercel.app` | |
+| CitizenFlood | Android app | Download from the website's **Download app** page |
+
+These addresses will move to a new domain. See [Technical reference → Domain plan](/docs/user-manual/technical-reference#recommended-domain-plan).
+
+## About the screenshots
+
+All screenshots were taken on 24 November 2026 from platform `main` (commit `d3d29fd`). Website screens come from a local staging stack with the real identity service, API and database. App screens were rendered from the real CitizenFlood widgets. All names, emails, places and readings are **synthetic demo data**. Details are in the [technical reference](/docs/user-manual/technical-reference#how-the-screenshots-were-made).

@@ -1,0 +1,104 @@
+---
+title: "Operator sign-in with an authenticator app"
+description: "Get operator access, set up two-step verification (MFA) the first time, and sign in to the dashboard."
+sourceRevision: 64c91444a804202f5a524da203b3b2d800d582d1
+lastVerified: 2026-11-24
+---
+
+Operator pages (Monitoring, Research sandbox, Operations reports, Publication review and Administration) need two things:
+
+1. **Permission** on your account, granted by an administrator. See [Administration → Users](/docs/user-manual/administration#give-someone-a-permission).
+2. **Two-step verification (MFA)**: a 6-digit code from an authenticator app on your phone, every time you sign in.
+
+## Before you start
+
+- Create and confirm your account first. See [Create an account](/docs/user-manual/accounts).
+- Ask the platform administrator to give your account the permissions you need. Tell them your account email.
+- Install an authenticator app on your phone: **Google Authenticator**, **Microsoft Authenticator** or any TOTP app.
+
+## Sign in as an operator
+
+<Steps>
+<Step>
+
+### Open an operator page
+
+Open the dashboard and click any operator page, for example **Administration**. If you are not signed in as an operator, the page shows **Operator sign-in**. Click **Sign in**.
+
+<Shot src="/images/manual/web/op-02-sign-in-button.webp" alt="Operator sign-in box with Sign in outlined" />
+
+</Step>
+<Step>
+
+### Enter your username or email
+
+Click **Log in**.
+
+<Shot src="/images/manual/web/op-03-username.webp" alt="Operator sign-in with username filled in" />
+
+</Step>
+<Step>
+
+### Enter your password
+
+Click **Continue**.
+
+<Shot src="/images/manual/web/op-04-password.webp" alt="Operator sign-in password step" />
+
+</Step>
+<Step>
+
+### First time only: connect your authenticator app
+
+A QR code appears. **It is blurred here on purpose: never share yours.**
+
+1. Open your authenticator app and choose **Add account** / **Scan QR code**.
+2. Point your phone at the QR code on screen.
+3. The app now shows a 6-digit code for "Monash Water". It changes every 30 seconds.
+4. Type that code into **TOTP Code** and click **Continue**.
+
+<Shot src="/images/manual/web/op-05-mfa-setup.webp" alt="Operator MFA setup with blurred QR code, Copy TOTP Config, Copy Secret and TOTP Code box" />
+
+Can't scan? Click **Copy Secret** and type the secret into your app manually.
+
+</Step>
+<Step>
+
+### Every other time: type the current 6-digit code
+
+<Shot src="/images/manual/web/op-06-mfa-code.webp" alt="Operator MFA code entry" />
+
+</Step>
+<Step>
+
+### You are in
+
+You return to the dashboard. A box at the top says **Signed in as** your email, with links to **Account settings**, **Administration**, **Operations reports**, **Review reports**, **Verify MFA** and **Sign out**. You only see the links your permissions allow.
+
+<Shot src="/images/manual/web/nav-01-header.webp" alt="Dashboard header after operator sign-in" />
+
+</Step>
+</Steps>
+
+## Your sign-in times out
+
+For safety, operator access lasts about **10 minutes** before you must verify again. When it runs out, pages show **"Sign in to continue"**, **"Scenarios could not be loaded"** or **"Status unavailable"**. Click **Verify MFA** (or **Sign in**), enter a fresh code, and carry on. Unsaved text in forms is usually kept.
+
+<Callout type="warn" title="Lost your phone?">
+Ask the platform administrator to reset your authenticator in the identity service. You will set it up again with a new QR code. Do not share codes or QR images with anyone.
+</Callout>
+
+## Getting around the dashboard
+
+The top bar links every operator area. The current page is shown in plain text, not as a link.
+
+| Link | Page | Manual |
+| --- | --- | --- |
+| **Monitoring** | Map of plants and laboratory records | [Monitoring](/docs/user-manual/monitoring) |
+| **Research sandbox** (inside a plant) | Scenarios and model runs | [Research sandbox](/docs/user-manual/research-sandbox) |
+| **Operations reports** | Respond to citizen reports | [Operations reports](/docs/user-manual/operations-reports) |
+| **Publication review** | Approve or reject public summaries | [Publication review](/docs/user-manual/publication-review) |
+| **Administration** | Users, plants, stations, history, status | [Administration](/docs/user-manual/administration) |
+| **Documentation** | This manual | |
+
+To finish, click **Sign out** in the "Signed in as" box.

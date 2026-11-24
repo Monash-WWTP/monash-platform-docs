@@ -1,0 +1,114 @@
+---
+title: "Technical reference for this manual"
+description: "Permission codes, the API call behind every operation, data and revision rules, first-administrator setup, the recommended domain plan, and how the screenshots were produced."
+sourceRevision: 64c91444a804202f5a524da203b3b2d800d582d1
+lastVerified: 2026-11-24
+---
+
+This page is for administrators and developers. Everyday users can skip it.
+
+## Components
+
+| Component | Technology | Local address | Purpose |
+| --- | --- | --- | --- |
+| Website and dashboard | React/Vite (`apps/dashboard`) | `localhost:8180` | Public site, `/account`, `/dashboard/*` |
+| API | FastAPI (`services/api`) | `localhost:8181/api/v1`, `/api/v2` | All data and permission checks |
+| Identity | authentik 2026.8.3 | `localhost:9100` | Accounts, email confirmation, MFA, OIDC |
+| Database | PostgreSQL 16 | `127.0.0.1:5544` | Application data |
+| Private storage | Garage S3 | `localhost:3900` | Report photos |
+| Mail (dev only) | Mailpit | `localhost:8125` | Catches confirmation emails locally |
+| Mobile app | Flutter (`apps/citizenflood`) | Android | Citizen reporting |
+
+The browser uses server-held sessions with a CSRF token (`monash_csrf` cookie → `X-CSRF-Token` header). The mobile app uses OIDC with PKCE and bearer tokens. Permissions are always checked by the API. Hiding a button in the UI is never the security boundary.
+
+## Permission codes
+
+| UI label | Code |
+| --- | --- |
+| Submit own reports | `report:own` |
+| Read monitoring data | `monitor:read` |
+| Run research scenarios | `scenario:operate` |
+| Respond to citizen reports | `report:respond` |
+| Review reports | `report:review` |
+| Platform administrator | `platform:admin` (trusted CLI only) |
+
+Operator pages also need a fresh MFA proof from the `monash-operator` OIDC client, whose flow ends in a TOTP stage.
+
+## Operation → API map
+
+| Manual operation | Method and path |
+| --- | --- |
+| Who am I / my permissions | `GET /api/v1/auth/me` |
+| Sign in (web) / operator | `GET /api/v1/auth/login` → identity → `GET /api/v1/auth/callback` |
+| Account settings links | `GET /api/v1/auth/account-settings` |
+| Sign out | `POST /api/v1/auth/logout` |
+| Submit a report (app) | `POST /api/v2/observations` (needs an `Idempotency-Key` header), photos via `POST /api/v1/media` |
+| My reports | `GET /api/v2/observation-history`, `GET /api/v2/observations/{id}` |
+| Gauge references | `GET /api/v2/observation-references` |
+| Community map | `GET /api/v2/community/observations` |
+| Plants / stations / samples | `GET /api/v1/plants`, `GET /api/v1/monitoring/stations`, `/samples`, `/years` |
+| Scenarios | `GET/POST /api/v1/plants/{id}/scenarios`, `GET/PUT/DELETE /api/v1/scenarios/{id}` |
+| Run | `POST /api/v1/scenarios/{id}/run`, `GET /api/v1/runs/{id}`, `/timeseries` |
+| Compare | `POST /api/v1/compare` |
+| Operations queue / case / action | `GET /api/v1/operations/reports`, `GET …/{rid}`, `POST …/{rid}/events` |
+| Responders / registry | `GET /api/v1/operations/responders`, `/plants`, `/stations` |
+| Publication review | `GET /api/v2/moderation/observations`, `POST /api/v2/observations/{rid}/moderation` |
+| Admin users / permissions | `GET /api/v1/admin/users`, `PATCH /api/v1/admin/users/{account_id}` |
+| Admin plants | `GET/POST /api/v1/admin/plants`, `PUT /api/v1/admin/plants/{id}` |
+| Admin stations | `GET/POST /api/v1/admin/stations`, `PUT /api/v1/admin/stations/{code}` |
+| History / status | `GET /api/v1/admin/history`, `GET /api/v1/admin/status` |
+
+Full request and response schemas are in the [API reference](/docs/reference/api).
+
+## Data rules behind the screens
+
+- **Plant revisions.** Each save creates an immutable revision plus an audit event. Runs keep a snapshot of the inputs they used (`input_snapshot`) and an artifact hash, so editing the plant never changes past results.
+- **Concurrency.** Plant/station saves and case events carry the expected revision. A stale revision is rejected with **409**, which the UI shows as the "changed" and "reload" messages.
+- **Case events.** `acknowledge`, `assign` (`assignee_id`), `associate` (`plant_id`, `station_code`), `inspect` (`result`, `observed_at` not in the future, `note`), `act` (`note`), `close` (`note`) and `reopen`. Every event needs `reason` and `expected_revision`.
+- **Publication.** Approval publishes only the structured observation and a rounded location. Notes, photos and exact coordinates stay private.
+- **Comparison.** Runs must share the plant, model/version/artifact and the exact ordered list of simulated dates.
+- **Units.** Thresholds use mg/L (BOD, COD, TSS, ammonia, nitrate, phosphorus) or NTU (turbidity). Unsupported units are rejected, never converted.
+
+Scientific limits: [Validation](/docs/science/validation).
+
+## First administrator
+
+1. The person registers and confirms an account, then opens `/api/v1/auth/me` while signed in and copies their `id`.
+2. The server owner runs the trusted CLI inside the API environment:
+
+```sh
+uv run --locked python scripts/administer_account.py \
+  --account-id <ACCOUNT-UUID> \
+  --capability report:own --capability monitor:read --capability scenario:operate \
+  --capability report:respond --capability report:review --capability platform:admin \
+  --administrator <APPROVER> --reason 'Approved platform administrator'
+```
+
+The capability list **replaces** the old one, so include every permission they should keep. Their browser sessions are revoked, and they sign in again with MFA.
+
+## Recommended domain plan
+
+When the platform moves to its new domain (shown here as `example.org`), use one subdomain per service so cookies, OIDC redirects and certificates stay simple:
+
+| Subdomain | Serves | Notes |
+| --- | --- | --- |
+| `example.org` and `www.` | Public website and `/dashboard` | Redirect one to the other. Same origin as `/api` through a reverse proxy, so browser session cookies stay first-party |
+| `api.` | API, if not proxied under the website | If separate, update CORS/web origin and cookie settings and retest CSRF |
+| `id.` (or `account.`) | Identity service (authentik) | OIDC issuer. Update redirect URIs for `monash-web`, `monash-operator` and the app's `au.edu.monash.citizenflood:/oauthredirect` |
+| `docs.` | This manual | Static site |
+| `files.` | Private photo storage endpoint | Do not make the bucket public. The API serves media with permission checks |
+| `status.` (optional) | External uptime page | |
+
+Email: send from a subdomain such as `mail.example.org` (or `noreply@example.org`) with SPF, DKIM and DMARC records, so confirmation emails are not marked as spam.
+
+After the move, update the API's OIDC issuer/callback/web origin, the identity service's provider redirect URIs and email links, the mobile app's API/OIDC configuration (a new app build is required), and the website/manual cross-links. Then repeat the sign-in, upload and operator-MFA checks. See [Deployment](/docs/operations/deployment) and [Configuration](/docs/operations/configuration).
+
+## How the screenshots were made
+
+- **Website and dashboard:** platform `main` at `d3d29fd`, local staging stack (`scripts/staging.py`) with the real identity service, API, PostgreSQL, Garage and Mailpit. A scripted Chromium browser at 1440×900 drove the real pages. Accounts were registered and confirmed through the real flows, and permissions were granted with `scripts/administer_account.py`. All data is synthetic: the demo plant "Petaling Mawar STP (demo)" was created through Administration, laboratory samples came from the checked-in public snapshot, and citizen reports were synthetic.
+- **Operator sign-in workaround:** because of the [sign-in loop](/docs/user-manual/troubleshooting#operator-sign-in-returns-to-the-login-page-in-a-loop), the capture browser removed `prompt=login` from the login redirect. MFA was still required by the operator flow. No product code was changed.
+- **Authenticator QR code:** blurred after capture.
+- **CitizenFlood:** the real Flutter widgets rendered by a widget test at 412×915 logical pixels with mocked network, sign-in, GPS and camera, because this ARM build host cannot run an Android emulator. Map areas show the test placeholder instead of map tiles, and the photo is a drawn placeholder.
+- **Red boxes** were added in the browser at capture time to mark the control to use. Images are WebP, otherwise unedited.
+
+Screens can change in later releases. If a button name in the app differs from this manual, the app is correct. Please report the difference.
