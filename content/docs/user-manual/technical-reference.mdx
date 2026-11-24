@@ -32,7 +32,7 @@ The browser uses server-held sessions with a CSRF token (`monash_csrf` cookie �
 | Review reports | `report:review` |
 | Platform administrator | `platform:admin` (trusted CLI only) |
 
-Operator pages also need a fresh MFA proof from the `monash-operator` OIDC client, whose flow ends in a TOTP stage.
+Operator pages also need a fresh MFA proof from the `monash-operator` OIDC client, whose flow ends in a TOTP stage. The API requests `max_age=60` and checks both `amr` (must contain `mfa`) and `auth_time`.
 
 ## Operation → API map
 
@@ -106,7 +106,7 @@ After the move, update the API's OIDC issuer/callback/web origin, the identity s
 ## How the screenshots were made
 
 - **Website and dashboard:** platform `main` at `d3d29fd`, local staging stack (`scripts/staging.py`) with the real identity service, API, PostgreSQL, Garage and Mailpit. A scripted Chromium browser at 1440×900 drove the real pages. Accounts were registered and confirmed through the real flows, and permissions were granted with `scripts/administer_account.py`. All data is synthetic: the demo plant "Petaling Mawar STP (demo)" was created through Administration, laboratory samples came from the checked-in public snapshot, and citizen reports were synthetic.
-- **Operator sign-in workaround:** because of the [sign-in loop](/docs/user-manual/troubleshooting#operator-sign-in-returns-to-the-login-page-in-a-loop), the capture browser removed `prompt=login` from the login redirect. MFA was still required by the operator flow. No product code was changed.
+- **Fixes:** the screens for operator sign-in, email confirmation, account security and scenario defaults were recaptured after the fixes in platform PR #18. No browser workaround is used.
 - **Authenticator QR code:** blurred after capture.
 - **CitizenFlood:** the real Flutter widgets rendered by a widget test at 412×915 logical pixels with mocked network, sign-in, GPS and camera, because this ARM build host cannot run an Android emulator. Map areas show the test placeholder instead of map tiles, and the photo is a drawn placeholder.
 - **Red boxes** were added in the browser at capture time to mark the control to use. Images are WebP, otherwise unedited.

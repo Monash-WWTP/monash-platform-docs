@@ -54,12 +54,12 @@ Type a clear name in **Scenario Name**, for example *"Pump maintenance + 20% dem
 
 ### Choose the dates
 
-Set **Simulation start date (UTC)** and the **Simulation horizon**: **1 Month**, **3 Months** or **6 Months**.
+Set **Simulation start date (UTC)** and the **Simulation horizon**: **1 Month**, **3 Months** or **6 Months**. The very first scenario starts on 3 Months.
 
 <Shot src="/images/manual/web/ws-04-horizon.webp" alt="Simulation horizon buttons with 3 Months outlined" />
 
 <Callout type="info" title="Important for comparisons">
-Runs can only be compared when they cover **exactly the same dates**. A new scenario starts on **3 Months**. If your baseline used 1 Month, change the new one to 1 Month too.
+Runs can only be compared when they cover **exactly the same dates**. **+ New** keeps the horizon you used last, and the start date stays the same, so a new scenario matches your baseline unless you change them.
 </Callout>
 
 </Step>
@@ -75,9 +75,9 @@ Under **Assumed influent and demand**:
 
 <Shot src="/images/manual/web/ws-14-demand.webp" alt="Demand change set to 20 percent" />
 
-<Callout type="warn" title="Check the default flow">
-The default **Flow (MLD)** is a generic 6 MLD, not your plant's capacity. On a 2.5 MLD plant this shows a **capacity utilisation above 100%**. Set Flow to a value that makes sense for the plant before you trust any result.
-</Callout>
+**Flow (MLD)** starts at the plant's **design capacity** (set in [Administration](/docs/user-manual/administration#edit-a-plant)). Change it to explore higher or lower flows.
+
+<Shot src="/images/manual/web/ws-05-influent.webp" alt="Assumed influent with Flow defaulting to the plant capacity of 3 MLD" />
 
 </Step>
 <Step>
@@ -169,9 +169,7 @@ Click the **bin icon** next to the scenario in **Saved scenarios**.
 <Shot src="/images/manual/web/ws-33-delete.webp" alt="Delete icon for Throwaway test outlined" />
 <Shot src="/images/manual/web/ws-34-after-delete.webp" alt="Scenario list after deleting" />
 
-<Callout type="warn" title="There is no undo">
-Deleting removes the scenario from your list straight away, and there is no confirmation prompt. Check the name before you click.
-</Callout>
+The browser asks: *Delete "name"? It leaves your saved scenarios; its past runs stay in history.* Click **OK** to delete, or **Cancel** to keep it. A deleted scenario cannot be brought back from the website.
 
 ## Next
 

@@ -70,13 +70,9 @@ The email is titled **"Verify your Monash Water account"**. The link expires aft
 
 <Shot src="/images/manual/web/acc-06-confirm.webp" alt="Continue to confirm this email address" />
 
-Your account is now confirmed.
+Your account is now confirmed. You are signed in automatically and taken to **Your account**.
 
-<Callout type="warn" title="Known issue: 'Request has been denied. Invalid next URL'">
-In the current staging build, the page after **Continue** may say *"Request has been denied. Invalid next URL"*. **Your account is still confirmed.** Close the page, open the website again and [sign in](#sign-in). See [Troubleshooting](/docs/user-manual/troubleshooting#invalid-next-url-after-confirming-email).
-</Callout>
-
-<Shot src="/images/manual/web/acc-07-after-confirm.webp" alt="Request has been denied, Invalid next URL message" caption="What the known issue looks like. Ignore it and sign in." />
+<Shot src="/images/manual/web/acc-07-after-confirm.webp" alt="Your account page after confirming the email" />
 
 </Step>
 </Steps>
@@ -127,7 +123,7 @@ All account settings open on the secure identity page. For safety, **you will be
 | **Profile** | Change your optional display name |
 | **Change email** | Move your account to a new email address. A confirmation email is sent to the new address |
 | **Change password** | Set a new password (at least 12 characters) |
-| **MFA & account sessions** | Authenticator settings and active sessions (see the known issue below) |
+| **MFA & account sessions** | Add an authenticator app and see your active sessions |
 | **Sign out all devices** | Ends every session on every phone and computer. Use it if you lost a device |
 
 <Steps>
@@ -152,9 +148,24 @@ Go back to the website. Click **Retry settings** on the Account page if the page
 </Step>
 </Steps>
 
-<Callout type="warn" title="Known issue: MFA & account sessions for citizen accounts">
-For ordinary citizen accounts, **MFA & account sessions** currently ends on *"Permission denied. Interface can only be accessed by internal users."* Use **Sign out all devices** to end sessions. See [Troubleshooting](/docs/user-manual/troubleshooting#permission-denied-on-mfa--account-sessions).
-</Callout>
+### MFA & account sessions
+
+<Steps>
+<Step>
+
+Click **MFA & account sessions**, enter your password, tick **Continue to security settings** and click **Continue**.
+
+<Shot src="/images/manual/web/acc-16a-security-confirm.webp" alt="Verify account: Continue to security settings ticked" />
+
+</Step>
+<Step>
+
+The security page opens. Under **Credentials → MFA Devices**, click **Enroll** to add an authenticator app (optional for citizens). Click **Sessions** on the left to see where you are signed in.
+
+<Shot src="/images/manual/web/acc-16b-security.webp" alt="Security page with MFA Devices and Sessions" />
+
+</Step>
+</Steps>
 
 ## Sign out
 
