@@ -1,0 +1,131 @@
+---
+title: "Operations reports: respond to citizen reports"
+description: "Find a report, then acknowledge, assign, link to a plant or station, record an inspection and action, close and reopen, with a reason every time."
+sourceRevision: 64c91444a804202f5a524da203b3b2d800d582d1
+lastVerified: 2026-11-24
+---
+
+Operations reports is where operators **investigate and act** on citizen reports. It is separate from [publication review](/docs/user-manual/publication-review): closing a case does **not** publish the report, and publishing it does not close the case.
+
+You need the **Respond to citizen reports** permission and an operator sign-in.
+
+## The case life cycle
+
+1. **Unassigned**: a new report. **Acknowledge** or **Assign** it.
+2. **Assigned**: someone is responsible. **Record inspection** when you check it.
+3. **Investigating**: an inspection is recorded. **Record action** as often as needed.
+4. **Closed**: **Close case** with a disposition. **Reopen case** sends it back if more work is needed.
+
+Every action needs a **Reason** and is saved permanently in **Response history**, with who did it and when.
+
+## Find a report
+
+<Steps>
+<Step>
+
+Click **Operations reports** in the top bar. The list shows each report's type, observed time and response status.
+
+<Shot src="/images/manual/web/ops-01-list.webp" alt="Operations reports list" />
+
+</Step>
+<Step>
+
+Use **Response status** to show **All**, **Unassigned**, **Assigned**, **Investigating** or **Closed** reports. Use **Previous** / **Next** to page through.
+
+<Shot src="/images/manual/web/ops-02-filter.webp" alt="Response status filter outlined" />
+
+</Step>
+<Step>
+
+Click a report. The right side shows its status and revision, the observation, its private location and note, the publication status, the responsible operator, the linked plant/station and its **Response history**.
+
+<Shot src="/images/manual/web/ops-03-case.webp" alt="Case detail for a flooding report" />
+
+The private location and note are **only** for authorised staff. Do not copy them into public places.
+
+</Step>
+</Steps>
+
+## Record a response
+
+At the bottom of the case, under **Record a response**, choose an **Action**, fill in the boxes, type a **Reason**, and click the button. The button's name matches the action.
+
+### Acknowledge
+
+Tells the team someone has seen the report.
+
+1. **Action** → **Acknowledge**.
+2. **Reason** → for example *"Report received; reviewing location and photos."*
+3. Click **Acknowledge**.
+
+<Shot src="/images/manual/web/ops-04-ack-form.webp" alt="Acknowledge form" />
+<Shot src="/images/manual/web/ops-05-ack-done.webp" alt="Response history after acknowledge" />
+
+### Assign
+
+1. **Action** → **Assign**.
+2. **Responsible operator** → choose a person. Only accounts with the response permission are listed.
+3. Type a **Reason** and click **Assign**.
+
+<Shot src="/images/manual/web/ops-06-assign-form.webp" alt="Assign form" />
+<Shot src="/images/manual/web/ops-07-assigned.webp" alt="Case assigned" />
+
+### Link to a plant or station
+
+1. **Action** → **Link plant/station**.
+2. Choose a **Plant** and/or **Station** (or *No plant linked*).
+3. Type a **Reason** and click **Link plant/station**.
+
+<Shot src="/images/manual/web/ops-08-link-form.webp" alt="Link plant or station form" />
+
+### Record an inspection
+
+1. **Action** → **Record inspection**.
+2. **Inspection result** → **Confirmed**, **Not confirmed** or **Unable to verify**.
+3. **Inspected at (your local time)** → when you checked. **It cannot be in the future.**
+4. **Method and evidence** → what you did and saw.
+5. Type a **Reason** and click **Record inspection**.
+
+<Shot src="/images/manual/web/ops-09-inspect-form.webp" alt="Record inspection form" />
+
+An inspection result is an operational check. It is not scientific validation of the reading.
+
+### Record an action
+
+1. **Action** → **Record action**.
+2. **Action taken** → what was done, for example *"Cleared the blocked drain inlet."*
+3. Type a **Reason** and click **Record action**.
+
+<Shot src="/images/manual/web/ops-10-action-form.webp" alt="Record action form" />
+
+### Close the case
+
+1. **Action** → **Close case**.
+2. **Disposition** → the final outcome.
+3. Type a **Reason** and click **Close case**.
+
+<Shot src="/images/manual/web/ops-11-close-form.webp" alt="Close case form" />
+
+The full history now reads from top to bottom:
+
+<Shot src="/images/manual/web/ops-12-closed.webp" alt="Closed case with complete response history" />
+
+### Reopen a closed case
+
+For a closed case, the only action is **Reopen case**. Type a **Reason** and click **Reopen case**.
+
+<Shot src="/images/manual/web/ops-13-reopen-form.webp" alt="Reopen case form" />
+
+## "This case changed…"
+
+If someone else updated the same case while you were typing, you will see:
+
+> *This case changed. Review the updated state and history before submitting again. Your text is kept.*
+
+<Shot src="/images/manual/web/ops-14-stale-warning.webp" alt="This case changed warning with I reviewed the updated case button" />
+
+1. Read the new entries in **Response history**.
+2. Click **I reviewed the updated case**.
+3. Check your action still makes sense, then submit again.
+
+This stops two people from overwriting each other's work.

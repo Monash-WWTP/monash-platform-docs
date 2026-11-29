@@ -1,0 +1,17 @@
+{
+  "title": "Step-by-step user manual",
+  "pages": [
+    "index",
+    "accounts",
+    "mobile-app",
+    "operator-sign-in",
+    "monitoring",
+    "research-sandbox",
+    "compare-scenarios",
+    "operations-reports",
+    "publication-review",
+    "administration",
+    "troubleshooting",
+    "technical-reference"
+  ]
+}

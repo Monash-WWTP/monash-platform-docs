@@ -1,0 +1,115 @@
+---
+title: "Monitoring: find a plant and read its lab record"
+description: "Use the map, search plants, show community observations, open a station panel, choose a parameter, filter records, and read the summary, trend and recent samples."
+sourceRevision: 64c91444a804202f5a524da203b3b2d800d582d1
+lastVerified: 2026-11-24
+---
+
+Monitoring shows **historical laboratory samples**, not live plant status. Missing and below-detection results appear as gaps, never as zero.
+
+## Open Monitoring
+
+Go to `/dashboard`, or click **Monitoring** in the top bar. The map shows every plant. The panel on the left is **Water monitoring**.
+
+<Shot src="/images/manual/web/mon-01-home.webp" alt="Monitoring map with the Water monitoring panel" />
+
+## Find a plant
+
+<Steps>
+<Step>
+
+Type part of the plant **name or code** in **Search plants**. The list filters as you type.
+
+<Shot src="/images/manual/web/mon-02-search.webp" alt="Search plants box with PTG typed" />
+
+**Design capacity** (MLD = million litres per day) is the plant's design figure. It is **not** the current flow.
+
+</Step>
+<Step>
+
+Click the plant in the list, or its label on the map. The **station panel** opens on the right.
+
+<Shot src="/images/manual/web/mon-04-station.webp" alt="Station panel open for PETALING-MAWAR" />
+
+The top of the panel shows the station name and code, the process type, and the **latest available sample** in your current selection.
+
+</Step>
+</Steps>
+
+## Show or hide community observations
+
+Click **Community layer** in the left panel and tick or untick the box. When it is on, **approved** citizen observations appear as small markers with rounded locations.
+
+<Shot src="/images/manual/web/mon-03-community.webp" alt="Community layer toggle outlined" />
+
+<Shot src="/images/manual/web/mon-13-community-approved.webp" alt="Map with an approved community observation marker" caption="After a reviewer approves a report, its summary appears here." />
+
+## Read the station panel
+
+<Steps>
+<Step>
+
+### Choose a parameter
+
+Click the **Parameter** dropdown and pick what to chart, for example **BOD (mg/L)**, **COD**, **TSS**, **NH₃-N** or **Oil & Grease**.
+
+<Shot src="/images/manual/web/mon-05-parameter.webp" alt="Parameter dropdown open" />
+
+</Step>
+<Step>
+
+### Learn what the numbers mean
+
+Click **Understand these measurements** for short definitions of BOD, COD, TSS, nitrogen, oil & grease and BDL (below detection limit).
+
+<Shot src="/images/manual/web/mon-06-understand.webp" alt="Understand these measurements expanded" />
+
+</Step>
+<Step>
+
+### Filter records
+
+Click **Filter records** and choose a **Year** and a **Dataset-reported status** (All / Reported comply / Reported not comply). The chart and tables update.
+
+<Shot src="/images/manual/web/mon-07-filter.webp" alt="Filter records expanded with Year and status" />
+
+"Reported comply" is what the **source dataset** says. The platform does not judge legal compliance.
+
+</Step>
+<Step>
+
+### Read the summary and trend
+
+Open **Summary** for counts and ranges. Scroll to **TREND (LAB RESULTS)**. Each dot is one lab sample, and lines just join the dots.
+
+<Shot src="/images/manual/web/mon-08-summary.webp" alt="BOD Summary expanded" />
+<Shot src="/images/manual/web/mon-09-trend.webp" alt="BOD trend chart" />
+
+</Step>
+<Step>
+
+### See individual samples
+
+Open **Recent Samples** for a table of dates, BOD, COD, NH₃-N, TSS and status.
+
+<Shot src="/images/manual/web/mon-10-samples.webp" alt="Recent samples table" />
+
+</Step>
+<Step>
+
+### Make the panel bigger or close it
+
+Click **«** (**Expand panel**) to widen the panel, or **×** to close it.
+
+<Shot src="/images/manual/web/mon-12-expanded.webp" alt="Expanded station panel" />
+
+</Step>
+</Steps>
+
+## Go to the research sandbox
+
+At the bottom of the panel, open **Methods and research** and click **Research sandbox →**. This button only appears when the station is linked to a plant with the **same code** (see [Administration → Plants](/docs/user-manual/administration#create-a-plant)).
+
+<Shot src="/images/manual/web/mon-11-methods.webp" alt="Methods and research with Research sandbox button outlined" />
+
+If you see *"No linked treatment plant. Research is unavailable for this sampling location."*, ask an administrator to create a plant whose **Plant code** matches the station code.

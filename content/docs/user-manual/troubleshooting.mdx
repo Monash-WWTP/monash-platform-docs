@@ -1,0 +1,46 @@
+---
+title: "Troubleshooting"
+description: "What to do when sign-in loops, a page says 'Sign in to continue', a comparison is refused, or a form will not save."
+sourceRevision: 64c91444a804202f5a524da203b3b2d800d582d1
+lastVerified: 2026-11-24
+---
+
+## Quick answers
+
+| You see | What it means | What to do |
+| --- | --- | --- |
+| **Sign in to continue**, **Scenarios could not be loaded**, **Status unavailable**, **Retry run** | Your operator verification ran out (about 10 minutes) | Click **Verify MFA** or **Sign in**, enter a new 6-digit code, then click the **Retry** button |
+| **Username is already taken** | Someone already has that username | Pick another username |
+| No confirmation email | Delayed or in spam | Wait 5 minutes, check spam, click **Resend Email**. Links expire after 30 minutes |
+| **Runs must cover exactly the same ordered observation dates** | The runs have different start dates or horizons | Rerun one scenario with the same start date and horizon. See [Compare](/docs/user-manual/compare-scenarios#runs-must-cover-exactly-the-same-ordered-observation-dates) |
+| **Give the scenario a name first.** | Scenario Name is empty | Type a name |
+| **Demand change must be between −100% and +100%.** | Value out of range | Fix the number |
+| **This case changed…** | Someone else updated the case | Read the history, click **I reviewed the updated case**, resubmit |
+| Inspection will not save | **Inspected at** is in the future, or a box is empty | Use a past time and fill every box |
+| **Permissions saved. Affected browser sessions were revoked.** | Normal after a permission change | That person signs in again |
+| Plant or station save rejected | Someone else saved it first | Click **Discard edits and reload**, review, edit again |
+| **No linked treatment plant. Research is unavailable…** | No plant has the station's code | An administrator creates a plant with the same **Plant code** |
+| App: **Location unavailable** | GPS is off or not allowed | Turn on location, or tap the map to choose |
+| App: **Account settings unavailable** | No connection, or the service is down | Check internet and try again |
+| App: **AR preview is unavailable in this build** | The phone has no AR support | Continue the report normally |
+
+## Issues fixed after this manual was first written
+
+These problems were found while writing the manual on 24 November 2026. They are fixed in platform [pull request #18](https://github.com/Monash-WWTP/monash-platform/pull/18) and were verified end to end in local staging:
+
+| Was | Now |
+| --- | --- |
+| Operator sign-in looped back to the login page after the 6-digit code | Sign-in completes and opens the dashboard |
+| *"Request has been denied. Invalid next URL"* after confirming email | You are signed in and taken to **Your account** |
+| *"Interface can only be accessed by internal users"* on **MFA & account sessions** | The security page opens with MFA devices and sessions |
+| A new scenario reset to 3 Months, so comparisons failed | **+ New** keeps your last horizon |
+| Default flow of 6 MLD regardless of plant | Flow starts at the plant's design capacity |
+| Deleting a scenario had no confirmation | The browser asks you to confirm |
+| App kept showing *"Account settings unavailable"* after sign-out | The message clears when you sign out |
+
+If you still see one of the old messages, the website you are using has not been updated yet. Tell the platform team.
+
+## Remaining limits
+
+- **Operator sign-in right after a non-MFA login:** if you signed in without your authenticator code less than a minute earlier, operator sign-in says *"Unable to verify this login"*. Wait one minute and sign in again.
+- **Operator access expires after about 10 minutes.** Click **Verify MFA** to continue.

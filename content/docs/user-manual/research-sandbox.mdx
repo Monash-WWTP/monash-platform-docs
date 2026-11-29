@@ -1,0 +1,176 @@
+---
+title: "Research sandbox: create, run, edit and delete scenarios"
+description: "Configure a what-if scenario (dates, demand, influent, maintenance, equipment availability, carbon recovery), run the model, read results, edit and rerun, and delete."
+sourceRevision: 64c91444a804202f5a524da203b3b2d800d582d1
+lastVerified: 2026-11-24
+---
+
+A **scenario** is a saved set of "what if" assumptions for one plant. A **run** is one model calculation of that scenario. Every run is saved with its exact inputs, so you can always see what produced a result.
+
+<Callout type="warn" title="Illustrative only">
+Results come from `effluent_v1` 1.4.1, which is **illustrative and unvalidated**. Every result says *"Decision use is not permitted."* Use it to explore ideas, never to run the plant or report compliance.
+</Callout>
+
+You need the **Run research scenarios** permission and an operator sign-in ([how](/docs/user-manual/operator-sign-in)).
+
+## Open the sandbox
+
+From [Monitoring](/docs/user-manual/monitoring#go-to-the-research-sandbox), open a plant and click **Research sandbox →**. You can also go straight to `/dashboard/plants/<plant number>`.
+
+<Shot src="/images/manual/web/ws-01-workspace.webp" alt="Research sandbox for Petaling Mawar STP (demo)" />
+
+The page has three areas:
+
+- **Left (Scenario settings):** **Saved scenarios** at the top, then **1. Configure scenario**, then the **2. Run Simulation** button.
+- **Right:** **3. Inspect saved results**.
+- **Top right:** switch between **Run results** and **Compare scenarios**.
+
+Click **Methods and sources · unvalidated research** at the top to read how the model works and which references it uses.
+
+<Shot src="/images/manual/web/ws-02-methods.webp" alt="Methods and sources expanded" />
+
+## Create and run a new scenario
+
+<Steps>
+<Step>
+
+### Start a new scenario
+
+If a scenario is already loaded, click **+ New** under **Saved scenarios** first.
+
+<Shot src="/images/manual/web/ws-13-new-button.webp" alt="+ New button outlined" />
+
+</Step>
+<Step>
+
+### Name it
+
+Type a clear name in **Scenario Name**, for example *"Pump maintenance + 20% demand"*. You cannot run a scenario without a name. The page says *"Give the scenario a name first."*
+
+<Shot src="/images/manual/web/ws-03-name.webp" alt="Scenario name filled with Baseline" />
+
+</Step>
+<Step>
+
+### Choose the dates
+
+Set **Simulation start date (UTC)** and the **Simulation horizon**: **1 Month**, **3 Months** or **6 Months**. The very first scenario starts on 3 Months.
+
+<Shot src="/images/manual/web/ws-04-horizon.webp" alt="Simulation horizon buttons with 3 Months outlined" />
+
+<Callout type="info" title="Important for comparisons">
+Runs can only be compared when they cover **exactly the same dates**. **+ New** keeps the horizon you used last, and the start date stays the same, so a new scenario matches your baseline unless you change them.
+</Callout>
+
+</Step>
+<Step>
+
+### Set demand and influent (optional)
+
+Under **Assumed influent and demand**:
+
+- **Demand change (% from baseline)**: between −100 and +100. It changes the flow and pollutant load.
+- **Average rainfall (mm/day)**: saved as **context only**. The model does not use it yet.
+- **Assumed influent**: **Flow (MLD)**, **BOD₅**, **COD**, **TSS**, **Ammonia** and **TKN**. Values marked *assumed* are illustrative defaults, not plant measurements.
+
+<Shot src="/images/manual/web/ws-14-demand.webp" alt="Demand change set to 20 percent" />
+
+**Flow (MLD)** starts at the plant's **design capacity** (set in [Administration](/docs/user-manual/administration#edit-a-plant)). Change it to explore higher or lower flows.
+
+<Shot src="/images/manual/web/ws-05-influent.webp" alt="Assumed influent with Flow defaulting to the plant capacity of 3 MLD" />
+
+</Step>
+<Step>
+
+### Plan maintenance (optional)
+
+Open **Maintenance · 0 events**, then:
+
+1. Choose the **Equipment**: **Pump Station**, **Aeration System** or **Clarifier**.
+2. Pick the **Start Date** and **Duration (days)**.
+3. Drag **Availability during maintenance** (for example 50%).
+4. Click **+ Add Maintenance Event**. It appears in the list. Click its bin icon to remove it.
+
+<Shot src="/images/manual/web/ws-15-maint-form.webp" alt="Maintenance form filled" />
+<Shot src="/images/manual/web/ws-16-maint-added.webp" alt="Maintenance event added: Pump Station 2026-12-01, 5 days, 50%" />
+
+</Step>
+<Step>
+
+### Adjust equipment availability (optional)
+
+Open **Equipment availability** and drag the **Aeration System**, **Pump Station** and **Clarifier** sliders. 100% means fully available. These start from the plant's equipment baselines, which administrators set.
+
+<Shot src="/images/manual/web/ws-07-availability.webp" alt="Equipment availability sliders" />
+
+</Step>
+<Step>
+
+### Carbon accounting (optional)
+
+Open **Carbon accounting** and enter **Recovered CH₄** and **Recovered N₂O** (kg/m³) only if you have measured recovery data. Leave them at 0 otherwise.
+
+<Shot src="/images/manual/web/ws-08-carbon.webp" alt="Carbon accounting inputs" />
+
+</Step>
+<Step>
+
+### Click "2. Run Simulation"
+
+The scenario is saved and the model runs. It usually takes a few seconds.
+
+<Shot src="/images/manual/web/ws-09-run-button.webp" alt="2. Run Simulation button outlined" />
+
+</Step>
+</Steps>
+
+## Read the results
+
+When the run finishes, **3. Inspect saved results** shows:
+
+- **SAVED RUN #n · NAME**: the model version, status, simulated period and an **Artifact** fingerprint. Open **Saved run inputs** to see exactly what was used.
+- **Summary**: **Days within screening thresholds**, **Exceedance days**, **Capacity utilisation** and **Scenario GHG estimate**. These are screening heuristics, not compliance rates.
+- **Estimated scenario GHG intensity**: the CH₄ and N₂O lines with the equation used.
+- **Charts**: daily illustrative effluent values against the plant's screening thresholds, with maintenance windows shaded.
+
+<Shot src="/images/manual/web/ws-11-results.webp" alt="Saved run results with summary" />
+<Shot src="/images/manual/web/ws-17-run2-results.webp" alt="Results of the second scenario" />
+
+## Open, edit and rerun a saved scenario
+
+<Steps>
+<Step>
+
+Click the scenario's name under **Saved scenarios**. Its settings load into the left panel.
+
+<Shot src="/images/manual/web/ws-25-load-existing.webp" alt="Saved scenario loaded" />
+
+</Step>
+<Step>
+
+Change what you need. In this example the horizon changes from 3 Months to **1 Month**.
+
+<Shot src="/images/manual/web/ws-26-edit-horizon.webp" alt="1 Month horizon outlined" />
+
+</Step>
+<Step>
+
+Click **2. Run Simulation** again. The scenario is updated and a **new run** is saved with a higher number. Old runs stay in the history.
+
+<Shot src="/images/manual/web/ws-27-rerun.webp" alt="New run after edit" />
+
+</Step>
+</Steps>
+
+## Delete a scenario
+
+Click the **bin icon** next to the scenario in **Saved scenarios**.
+
+<Shot src="/images/manual/web/ws-33-delete.webp" alt="Delete icon for Throwaway test outlined" />
+<Shot src="/images/manual/web/ws-34-after-delete.webp" alt="Scenario list after deleting" />
+
+The browser asks: *Delete "name"? It leaves your saved scenarios; its past runs stay in history.* Click **OK** to delete, or **Cancel** to keep it. A deleted scenario cannot be brought back from the website.
+
+## Next
+
+[Compare two or more runs →](/docs/user-manual/compare-scenarios)

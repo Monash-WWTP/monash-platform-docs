@@ -1,0 +1,279 @@
+---
+title: "CitizenFlood app, step by step"
+description: "Install the app, sign in, and report flooding, rain, water appearance, rainfall gauges, water readings and temperature, then follow your reports."
+sourceRevision: 64c91444a804202f5a524da203b3b2d800d582d1
+lastVerified: 2026-11-24
+---
+
+CitizenFlood is the Android app citizens use to send water observations. It has three tabs at the bottom: **Map**, **My reports** and **Account**.
+
+<Callout type="info" title="About these app screenshots">
+These are real CitizenFlood screens with synthetic demo data. In the screenshots, the **map area is a plain green panel** because the map engine cannot draw in the rendering tool. On your phone you will see a normal street map in that area.
+</Callout>
+
+## 1. Install and open the app
+
+1. On the website, click **Download app** and follow the steps for your Android phone.
+2. Open **CitizenFlood**. It starts on the **Map** tab.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/01-map-signed-out.webp" alt="Map tab, signed out" caption="Map tab" />
+<Shot phone src="/images/manual/mobile/02-map-observation-list.webp" alt="List of community observations" caption="Tap the list button to see nearby observations" />
+<Shot phone src="/images/manual/mobile/03-community-observation-detail.webp" alt="Details of one community observation" caption="Tap one to read it" />
+</PhoneRow>
+
+The map shows **approved** community observations only. Locations are rounded for privacy.
+
+If you tap **Use current location** and see **"Location unavailable"**, allow location access in your phone settings, or just tap the map to choose a point.
+
+<Shot phone src="/images/manual/mobile/04-map-location-unavailable.webp" alt="Location unavailable message" />
+
+## 2. Sign in
+
+You must sign in before you can send a report.
+
+<Steps>
+<Step>
+
+Tap **Account**, then **Sign in / Create account**.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/06-account-signed-out.webp" alt="Account tab signed out" caption="Account tab" />
+<Shot phone src="/images/manual/mobile/07-account-about-expanded.webp" alt="About CitizenFlood expanded" caption="'About CitizenFlood' explains the app" />
+</PhoneRow>
+
+</Step>
+<Step>
+
+The secure sign-in page opens in your browser. Sign in, or create an account, exactly as on the [website](/docs/user-manual/accounts). Then you return to the app automatically.
+
+<Shot phone src="/images/manual/mobile/08-account-signing-in.webp" alt="Opening secure sign-in" caption="While the browser opens, the button says 'Opening secure sign-in…'" />
+
+</Step>
+<Step>
+
+When you are signed in, the Account tab shows **Profile**, **Email & password**, **Security** and **Sign out**.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/09-account-signed-in.webp" alt="Account tab signed in" caption="Signed in" />
+<Shot phone src="/images/manual/mobile/10-account-email-password-sheet.webp" alt="Email and password sheet" caption="Email & password → Change email / Change password" />
+<Shot phone src="/images/manual/mobile/11-account-security-sheet.webp" alt="Security sheet" caption="Security → MFA & account sessions / Sign out all devices" />
+</PhoneRow>
+
+</Step>
+</Steps>
+
+If you see **"Account settings unavailable. Please try again."**, check your internet connection and tap the option again.
+
+<Shot phone src="/images/manual/mobile/12-account-settings-unavailable.webp" alt="Account settings unavailable message" />
+
+## 3. Send a report: the common steps
+
+Every report follows the same five steps: **choose type → choose location → answer questions → review → submit**.
+
+<Steps>
+<Step>
+
+### Tap the + button on the Map
+
+A menu opens: **Flooding**, **Rain**, **Water appearance** and **Add measurement**.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/13-map-signed-in.webp" alt="Map tab signed in" caption="Map, signed in" />
+<Shot phone src="/images/manual/mobile/14-report-menu-open.webp" alt="New report menu" caption="Choose what you saw" />
+</PhoneRow>
+
+</Step>
+<Step>
+
+### Choose the location
+
+Move the map so the pin is where you saw it, then tap **Use this location**. Tap **Use current location** to jump to where you are. Tap **Location details** to see the exact coordinates.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/15-location-picker.webp" alt="Choose location screen" caption="Choose location" />
+<Shot phone src="/images/manual/mobile/16-location-picker-details.webp" alt="Location details expanded" caption="Location details" />
+<Shot phone src="/images/manual/mobile/17-location-picker-gps-error.webp" alt="Could not get your location" caption="If GPS fails, tap the map instead" />
+</PhoneRow>
+
+</Step>
+<Step>
+
+### Answer the questions
+
+Each report type has its own short form. They are described below.
+
+</Step>
+<Step>
+
+### Tap "Review report", check everything, then tap "Submit report"
+
+Tap **Edit report** to go back and change something.
+
+</Step>
+<Step>
+
+### Done
+
+You will see **"Report received"**. Tap **View my reports** to follow it, or **Back to map**.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/24-submitting.webp" alt="Submitting" caption="Sending…" />
+<Shot phone src="/images/manual/mobile/25-submit-success.webp" alt="Report received" caption="Report received" />
+<Shot phone src="/images/manual/mobile/23-submit-failed.webp" alt="Submit failed" caption="If it fails, wait and tap Submit report again. Your answers are kept" />
+</PhoneRow>
+
+</Step>
+</Steps>
+
+New reports are **Pending** until a reviewer approves them. Your note and photo are never shown publicly.
+
+## 4. Report flooding
+
+1. Tap **+ → Flooding** and choose the location.
+2. Choose **Observed**, **Not observed here** or **Unsure**. If you tap **Review report** without choosing, the app says *"Choose what you observed, or Unsure."*
+3. If you chose **Observed**, tap where the water is: **Road**, **Path**, **Property** or **Other**. You can pick more than one.
+4. Optional: open **More context** and choose **Still**, **Flowing** or **Unsure**.
+5. Check the **Observed** time. Tap it to change the date and time.
+6. Optional: open **Photo and note**. Tap **Camera** or **Gallery** to add a photo, and type a note. Tap **Remove photo** to take it off.
+7. Tap **Review report**, then **Submit report**.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/18-flooding-form-empty.webp" alt="Empty flooding form" caption="Step 2: the empty form" />
+<Shot phone src="/images/manual/mobile/19-flooding-form-error.webp" alt="Flooding form error" caption="Error if nothing chosen" />
+<Shot phone src="/images/manual/mobile/20-flooding-form-filled.webp" alt="Flooding form filled" caption="Steps 3–4: Road + Flowing" />
+<Shot phone src="/images/manual/mobile/21-flooding-photo-and-note.webp" alt="Photo and note" caption="Step 6: photo and note" />
+<Shot phone src="/images/manual/mobile/22-review-flooding.webp" alt="Review flooding report" caption="Step 7: review" />
+</PhoneRow>
+
+## 5. Report rain
+
+1. Tap **+ → Rain** and choose the location.
+2. Answer **"Is it raining here now?"**: **Observed**, **Not observed here** or **Unsure**.
+3. Check the **Observed** time. Tap it to open the date picker, choose the date and tap **OK**.
+4. Tap **Review report**, then **Submit report**.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/26-rain-form-empty.webp" alt="Rain form" caption="Rain form" />
+<Shot phone src="/images/manual/mobile/27-rain-form-filled.webp" alt="Rain form filled" caption="Observed selected" />
+<Shot phone src="/images/manual/mobile/28-observed-time-date-picker.webp" alt="Date picker" caption="Changing the time" />
+</PhoneRow>
+
+## 6. Report water appearance (wastewater, drains and rivers)
+
+Use this when water **looks wrong**: discoloured, foamy, oily, full of debris or overflowing.
+
+1. Tap **+ → Water appearance** and choose the location.
+2. Choose **Visible feature**, **None observed here** or **Unsure**.
+3. If you chose **Visible feature**, pick at least one: **Discoloration**, **Foam**, **Debris**, **Sheen**, **Overflow** or **Other**. Without one, the app says *"Choose the observed feature."*
+4. Add a photo and note if you can, then tap **Review report** and **Submit report**.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/29-water-appearance-form-empty.webp" alt="Water appearance form" caption="Empty" />
+<Shot phone src="/images/manual/mobile/30-water-appearance-form-error.webp" alt="Water appearance error" caption="Feature missing" />
+<Shot phone src="/images/manual/mobile/31-water-appearance-form-filled.webp" alt="Water appearance filled" caption="Discoloration + Foam" />
+</PhoneRow>
+
+## 7. Add a measurement
+
+Tap **+ → Add measurement** and choose **Gauge rainfall**, **Water reading** or **Temperature**. Measurements need more detail because people may use the numbers later.
+
+<Shot phone src="/images/manual/mobile/32-measurement-type-sheet.webp" alt="Choose measurement type" />
+
+### Gauge rainfall
+
+1. Fill in **Gauge result** and **Accumulated rainfall (mm)**.
+2. Set **Collection start** and **Collection end**. Each opens a date picker and then a time picker. Tap **OK** on both.
+3. Fill in **Gauge type** and **Gauge or site identifier**.
+4. Tap **Review report**. Any empty required box shows **Required** in red.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/33-gauge-rainfall-form-empty.webp" alt="Gauge rainfall empty" caption="Empty" />
+<Shot phone src="/images/manual/mobile/34-gauge-rainfall-form-errors.webp" alt="Gauge rainfall errors" caption="Missing fields" />
+<Shot phone src="/images/manual/mobile/35-gauge-rainfall-date-picker.webp" alt="Date picker" caption="Collection start: date" />
+<Shot phone src="/images/manual/mobile/36-gauge-rainfall-time-picker.webp" alt="Time picker" caption="Collection start: time" />
+<Shot phone src="/images/manual/mobile/37-gauge-rainfall-form-filled.webp" alt="Gauge rainfall filled" caption="Filled" />
+<Shot phone src="/images/manual/mobile/38-review-gauge-rainfall.webp" alt="Review gauge rainfall" caption="Review" />
+</PhoneRow>
+
+### Water reading (depth or gauge stage)
+
+1. Choose the **Reading** type. **Depth** means you measured how deep the water is. **Gauge stage** means you read an approved river gauge.
+2. For **Depth**: fill **Method**, **Reference surface** (for example "road surface"), **Depth (m)** and **Instrument or gauge**.
+3. For **Gauge stage**: tap **Refresh gauge references** if the list is empty, pick the **Approved gauge**, then type **Stage (m)**.
+4. Optional: after you type a depth, tap **Preview depth in AR** to see the depth drawn through your camera. Tap **Return to report** to come back.
+5. Tap **Review report**, then **Submit report**.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/39-water-reading-form-empty.webp" alt="Water reading empty" caption="Empty" />
+<Shot phone src="/images/manual/mobile/40-water-reading-form-errors.webp" alt="Water reading errors" caption="Missing fields" />
+<Shot phone src="/images/manual/mobile/41-water-reading-depth-filled.webp" alt="Depth filled" caption="Depth 0.35 m: AR button enabled" />
+<Shot phone src="/images/manual/mobile/42-depth-preview-draft.webp" alt="Visualise reported depth" caption="AR preview start page" />
+<Shot phone src="/images/manual/mobile/43-depth-preview-unavailable.webp" alt="AR unavailable" caption="On phones without AR support you see this. Keep reporting normally" />
+<Shot phone src="/images/manual/mobile/44-water-reading-gauge-stage.webp" alt="Gauge stage reading" caption="Gauge stage" />
+</PhoneRow>
+
+The AR preview is only a visual aid. It does not measure anything and does not change your report.
+
+### Temperature
+
+1. Choose the **Temperature subject** (what you measured).
+2. Type **Temperature (°C)**, **Thermometer or probe** and **Sampling position or depth**.
+3. Set **Calibration provenance**. If you choose **Known**, also fill **Calibration source or record**.
+4. Tap **Review report**, then **Submit report**.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/45-temperature-form-empty.webp" alt="Temperature empty" caption="Empty" />
+<Shot phone src="/images/manual/mobile/46-temperature-form-errors.webp" alt="Temperature errors" caption="Missing fields" />
+<Shot phone src="/images/manual/mobile/47-temperature-form-filled.webp" alt="Temperature filled" caption="Filled" />
+<Shot phone src="/images/manual/mobile/48-review-temperature.webp" alt="Review temperature" caption="Review" />
+</PhoneRow>
+
+## 8. Follow your reports
+
+Tap **My reports**. Each report shows its status:
+
+- **Pending**: waiting for a reviewer.
+- **Approved**: the public summary is on the map (without your note or photo).
+- **Rejected**: not published. Open it to read the **Review reason**.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/49-my-reports-list.webp" alt="My reports list" caption="My reports" />
+<Shot phone src="/images/manual/mobile/50-report-detail-flooding.webp" alt="Report detail" caption="Tap one to open it" />
+<Shot phone src="/images/manual/mobile/54-report-detail-rejected.webp" alt="Rejected report with reason" caption="Rejected: read the reason" />
+</PhoneRow>
+
+If you are signed out, My reports only shows **Sign in**.
+
+<Shot phone src="/images/manual/mobile/05-my-reports-signed-out.webp" alt="My reports signed out" />
+
+## 9. Send an update to a flooding report
+
+When the water rises or falls, update your earlier report instead of starting a new one.
+
+1. Open the report in **My reports** and tap **Report an update**.
+2. The form says **"Update to your report …"**. Answer the questions again.
+3. Under **Compared with your earlier report**, choose **Higher**, **Same**, **Lower** or **Unsure**.
+4. Tap **Review report**, then **Submit report**. The update is linked to the original.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/55-flooding-update-form.webp" alt="Flooding update form" caption="Update form" />
+<Shot phone src="/images/manual/mobile/56-flooding-update-filled.webp" alt="Update filled" caption="Higher" />
+<Shot phone src="/images/manual/mobile/57-review-flooding-update.webp" alt="Review update" caption="Review" />
+<Shot phone src="/images/manual/mobile/51-report-detail-linked-update.webp" alt="Linked update detail" caption="The update shows 'Update to: …'" />
+</PhoneRow>
+
+## 10. See a reported depth again
+
+Open an approved water reading in **My reports** and tap **Visualise reported depth**.
+
+<PhoneRow>
+<Shot phone src="/images/manual/mobile/52-report-detail-water-reading.webp" alt="Water reading detail" caption="Water reading detail" />
+<Shot phone src="/images/manual/mobile/53-depth-preview-from-report.webp" alt="Depth preview from report" caption="Depth preview" />
+</PhoneRow>
+
+## 11. Sign out
+
+Tap **Account → Sign out**.
+
+<Shot phone src="/images/manual/mobile/58-account-after-sign-out.webp" alt="Account after sign out" />
