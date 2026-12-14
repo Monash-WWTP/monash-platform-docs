@@ -1,13 +1,11 @@
 ---
 title: "Set up a production server"
 description: "Prepare a Linux server, identity, database, private photos and a verified Vercel cutover."
-sourceRevision: 2facdee50e89eb909d1b6691b7ccaf240a4007c4
-lastVerified: 2026-11-29
+sourceRevision: bfe388048751438390c8056196d8a754429fff59
+lastVerified: 2026-12-14
 ---
 
-<Callout type="warn" title="Not deployed">The successor API has no production URL yet. This guide prepares deployment; it does not establish production readiness.</Callout>
-
-Status: preparation guide, 2026-10-19. The successor API has **not been deployed** and no production API/account domain is assigned. The static Vercel site is live, but its inherited Render destination does not provide the dashboard's `/api/v1` contract. A successful frontend build does not resolve this P0 blocker.
+Status: production went live on 2026-12-14 at `insighttwin.page`. This page is the original preparation guide, kept as a checklist; the [current state](/docs/overview/status) lists what is running.
 
 This runbook uses the current API Dockerfile and settings. It is not a claim that a production Compose stack, identity provisioning or restore drill has been qualified. `infra/staging/compose.yaml`, `scripts/staging*.py` and `infra/staging/identity/bootstrap.py` are local staging tools with localhost URLs, test mail and local custody paths: **do not run them unchanged in production**.
 
@@ -75,7 +73,7 @@ Store photos in a private S3-compatible bucket. Managed object storage is an opt
 <Step>
 ### Configure the application database and API
 
-The repository now provides `infra/production/compose.yaml`, Caddy configuration, an environment template and a deployment README. Review and pin the required images and supply approved services before use; the stack has not been deployed or operationally qualified. The following older API-only example explains the service boundaries; use the production template runbook for the integrated deployment. Identity and S3 must already be reachable. Save it as `/srv/monash/compose.yaml`:
+The repository now provides `infra/production/compose.yaml`, Caddy configuration, an environment template and a deployment README. Review and pin the required images and supply approved services before use; it is the basis of the running deployment, which is operated with `infra/production/manage.sh`. The following older API-only example explains the service boundaries; use the production template runbook for the integrated deployment. Identity and S3 must already be reachable. Save it as `/srv/monash/compose.yaml`:
 
 ```yaml
 name: monash-production
@@ -228,11 +226,11 @@ Before changing Vercel, exercise these against the release environment with dedi
 
 Keep browser requests same-origin: `https://water.example.com/api/v1/...` should proxy to `https://api.example.com/api/v1/...`. Keep `VITE_API_BASE` unset for the production browser; changing it to an external origin can break host-only session cookies, CSRF and the relative sign-in links.
 
-In `apps/dashboard/vercel.json`, replace the inherited `https://wwtp-api.onrender.com/api/:path*` destination with the approved server API destination, preserving paths. Keep the API rewrite before the SPA fallback. Do not use a staging address. Configure provider/CDN caching so authenticated/API responses are never cached; inspect actual response headers.
+In `apps/dashboard/vercel.json`, point the `/api` rewrite to the server API, preserving paths. Keep the API rewrite before the SPA fallback. Do not use a staging address. Configure provider/CDN caching so authenticated/API responses are never cached; inspect actual response headers.
 
 Release a preview first. Test login through the **website-origin proxy**, callback, secure HTTP-only session cookie, CSRF cookie/header, logout, report upload/download, moderation and simulations. Ensure `/api/v1/plants` returns a JSON array, `/api/v1/monitoring/stations?offset=0&limit=1` returns a paginated JSON object and `/api/v1/ready` returns `{"status":"ready"}`. A `200` with HTML from the SPA fallback fails this check. A preview origin needs an explicitly allowed exact callback/origin or an isolated acceptance environment; do not temporarily add wildcard callbacks.
 
-Record the release image digest, schema revision, frontend SHA, data reconciliation, backup checkpoint, acceptance owner and rollback triggers. Switch production, repeat smoke checks and observe the acceptance window. Prepare rollback **before** release: preserve/export writes since cutover, revert compatible client routing/images only, and do not blindly restore an old database. Keep legacy service/data available until migration acceptance closes. The existing Android APK remains on its old backend until a separately tested signed update ships.
+Record the release image digest, schema revision, frontend SHA, data reconciliation, backup checkpoint, acceptance owner and rollback triggers. Switch production, repeat smoke checks and observe the acceptance window. Prepare rollback **before** release: preserve/export writes since cutover, revert compatible client routing/images only, and do not blindly restore an old database. Keep legacy service/data available until migration acceptance closes. CitizenFlood 1.0.0 remains on its old backend; 1.1.0 uses this server.
 
 </Step>
 </Steps>

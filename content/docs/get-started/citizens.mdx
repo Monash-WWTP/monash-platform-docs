@@ -1,13 +1,13 @@
 ---
 title: "Get started with CitizenFlood"
 description: "Understand the public Android release before submitting an observation."
-sourceRevision: 2facdee50e89eb909d1b6691b7ccaf240a4007c4
-lastVerified: 2026-11-29
+sourceRevision: bfe388048751438390c8056196d8a754429fff59
+lastVerified: 2026-12-14
 ---
 
 **Prerequisites:** an Android device supported by the published artifact, access to the platform download page, and permission to install the signed APK. Do not install an unknown repackaged file.
 
-<Callout title="Published app versus source">CitizenFlood 1.0.0 uses the legacy backend. The shared-API instructions elsewhere in this manual describe current source/staging and do not change that installed APK. Availability of a public shared-account registration service is not assumed.</Callout>
+<Callout type="warn" title="Remove version 1.0.0 first">CitizenFlood 1.1.0 is signed with a new key, so Android will not install it over 1.0.0. Uninstall the old app, then install the new one. You need an account to send reports; [register here](https://insighttwin.page/register).</Callout>
 
 <Steps><Step>
 ### Inspect the release
@@ -31,4 +31,4 @@ You can identify the release you installed and choose the correct reporting cate
 Check Android compatibility and available storage. An existing app with a different signing certificate cannot be upgraded in place. Do not bypass signing checks or discard report data merely to force an installation; ask the release owner for the supported path.
 </Accordion></Accordions>
 
-<SourceLinks paths={["docs/operations/android-release-1.0.0.json", "docs/operations/android-direct-release.md", "apps/dashboard/src/pages/public/DownloadPage.tsx"]} />
+<SourceLinks paths={["docs/operations/android-release-1.1.0.json", "docs/operations/android-direct-release.md", "apps/dashboard/src/pages/public/DownloadPage.tsx"]} />

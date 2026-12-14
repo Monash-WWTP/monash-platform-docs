@@ -2,7 +2,7 @@
 
 A separate Fumadocs manual for CitizenFlood, monitoring, research scenarios, the shared API and release operations. The documentation describes platform source revision **383783d**, while distinguishing published legacy clients and pending production/scientific acceptance.
 
-**[Read the public manual](https://monash-platform-docs.vercel.app)** · [Open the platform](https://monash-water-platform.vercel.app)
+**[Read the public manual](https://monash-platform-docs.vercel.app)** · [Open the platform](https://insighttwin.page)
 
 ## Read locally
 

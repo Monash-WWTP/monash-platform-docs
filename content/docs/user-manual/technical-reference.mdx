@@ -1,8 +1,8 @@
 ---
 title: "Technical reference for this manual"
-description: "Permission codes, the API call behind every operation, data and revision rules, first-administrator setup, the recommended domain plan, and how the screenshots were produced."
-sourceRevision: 2facdee50e89eb909d1b6691b7ccaf240a4007c4
-lastVerified: 2026-11-29
+description: "Permission codes, the API call behind every operation, data and revision rules, first-administrator setup, the production addresses, and how the screenshots were produced."
+sourceRevision: bfe388048751438390c8056196d8a754429fff59
+lastVerified: 2026-12-14
 ---
 
 This page is for administrators and developers. Everyday users can skip it.
@@ -86,22 +86,17 @@ uv run --locked python scripts/administer_account.py \
 
 The capability list **replaces** the old one, so include every permission they should keep. Their browser sessions are revoked, and they sign in again with MFA.
 
-## Recommended domain plan
+## Production addresses
 
-When the platform moves to its new domain (shown here as `example.org`), use one subdomain per service so cookies, OIDC redirects and certificates stay simple:
-
-| Subdomain | Serves | Notes |
+| Address | Serves | Notes |
 | --- | --- | --- |
-| `example.org` and `www.` | Public website and `/dashboard` | Redirect one to the other. Same origin as `/api` through a reverse proxy, so browser session cookies stay first-party |
-| `api.` | API, if not proxied under the website | If separate, update CORS/web origin and cookie settings and retest CSRF |
-| `id.` (or `account.`) | Identity service (authentik) | OIDC issuer. Update redirect URIs for `monash-web`, `monash-operator` and the app's `au.edu.monash.citizenflood:/oauthredirect` |
-| `docs.` | This manual | Static site |
-| `files.` | Private photo storage endpoint | Do not make the bucket public. The API serves media with permission checks |
-| `status.` (optional) | External uptime page | |
+| `insighttwin.page` | Website and `/dashboard` | Passes `/api` to the API, so session cookies stay first-party |
+| `api.insighttwin.page` | API | Used directly by CitizenFlood |
+| `accounts.insighttwin.page` | Identity service | OIDC issuer for the website and app |
 
-Email: send from a subdomain such as `mail.example.org` (or `noreply@example.org`) with SPF, DKIM and DMARC records, so confirmation emails are not marked as spam.
+Report photos are stored privately on the server and have no public address; the API checks permission before serving one. Account emails come from `accounts@insighttwin.page`.
 
-After the move, update the API's OIDC issuer/callback/web origin, the identity service's provider redirect URIs and email links, the mobile app's API/OIDC configuration (a new app build is required), and the website/manual cross-links. Then repeat the sign-in, upload and operator-MFA checks. See [Deployment](/docs/operations/deployment) and [Configuration](/docs/operations/configuration).
+See [Deployment](/docs/operations/deployment) and [Configuration](/docs/operations/configuration).
 
 ## How the screenshots were made
 
