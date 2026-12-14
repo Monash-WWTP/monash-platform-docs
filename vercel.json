@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "monash-platform-docs.vercel.app" }],
+      "destination": "https://docs.insighttwin.page/",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "monash-platform-docs.vercel.app" }],
+      "destination": "https://docs.insighttwin.page/:path*",
+      "permanent": false
+    }
+  ]
+}
