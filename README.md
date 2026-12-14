@@ -2,7 +2,7 @@
 
 A separate Fumadocs manual for CitizenFlood, monitoring, research scenarios, the shared API and release operations. The documentation describes platform source revision **383783d**, while distinguishing published legacy clients and pending production/scientific acceptance.
 
-**[Read the public manual](https://monash-platform-docs.vercel.app)** · [Open the platform](https://insighttwin.page)
+**[Read the public manual](https://docs.insighttwin.page)** · [Open the platform](https://insighttwin.page)
 
 ## Read locally
 
@@ -20,7 +20,7 @@ npm run build
 npm start
 ```
 
-The static preview is http://127.0.0.1:3030. Host `out/` with directory-index support. This site needs no platform API, identity service or secrets. The separate Vercel project is `monash-platform-docs`, rooted at this repository. Production is https://monash-platform-docs.vercel.app; GitHub CI verifies changes independently of hosting. Unknown routes must return the generated 404 page.
+The static preview is http://127.0.0.1:3030. Host `out/` with directory-index support. This site needs no platform API, identity service or secrets. The separate Vercel project is `monash-platform-docs`, rooted at this repository. Production is https://docs.insighttwin.page; GitHub CI verifies changes independently of hosting. Unknown routes must return the generated 404 page.
 
 ## What is documented
 
