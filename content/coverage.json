@@ -27,7 +27,7 @@
     "status": "verified-environment",
     "evidence": [
       "docs/operations/staging-acceptance-2026-10-18.md",
-      "docs/operations/android-release-1.0.0.json",
+      "docs/operations/android-release-1.1.0.json",
       "docs/science/VALIDATION.md",
       "docs/product/dashboard-audit-resolution.md",
       "docs/operations/production-readiness-2026-10-22.md",
@@ -61,7 +61,7 @@
     "audience": "citizen",
     "status": "released",
     "evidence": [
-      "docs/operations/android-release-1.0.0.json",
+      "docs/operations/android-release-1.1.0.json",
       "docs/operations/android-direct-release.md",
       "apps/dashboard/src/pages/public/DownloadPage.tsx"
     ]
@@ -361,7 +361,7 @@
     "evidence": [
       "scripts/build_android_release.py",
       "docs/operations/android-direct-release.md",
-      "docs/operations/android-release-1.0.0.json"
+      "docs/operations/android-release-1.1.0.json"
     ]
   },
   {

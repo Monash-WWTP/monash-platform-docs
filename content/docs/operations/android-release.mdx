@@ -1,11 +1,11 @@
 ---
 title: "Signed Android release"
 description: "Use the original signing identity and qualify the exact artifact."
-sourceRevision: 2facdee50e89eb909d1b6691b7ccaf240a4007c4
-lastVerified: 2026-11-29
+sourceRevision: bfe388048751438390c8056196d8a754429fff59
+lastVerified: 2026-12-14
 ---
 
-The public CitizenFlood1.0.0 artifact is immutable and uses its legacy backend. A shared-API release requires separate endpoint/identity acceptance, the durable signing identity and a strictly greater versionCode. Debug signing is never a production fallback.
+CitizenFlood 1.1.0 (versionCode 3) uses the production server. It is signed with a replacement key because the 1.0.0 key was lost, so 1.0.0 must be uninstalled first. Later releases must reuse the current key and a strictly greater versionCode. Debug signing is never a production fallback.
 
 <Steps><Step>
 ### Prepare configuration and custody
@@ -27,6 +27,6 @@ Make the exact signed artifact anonymously reachable over approved HTTPS, verify
 
 ## Current limits
 
-CI compiles a debug staging artifact and checks it exists; it does not produce a qualified public APK. iOS source scaffolding is absent. A physical device/upgrade, endpoint cutover and signing custody acceptance remain release gates.
+The `android-release` workflow builds a candidate with a throwaway key; the real key signs it on the release machine and never enters CI. The workflow then opens the published APK in an emulator. Version 1.1.0 passed installation and launch there with production data. A physical phone has not been tested. iOS source scaffolding is absent.
 
-<SourceLinks paths={["scripts/build_android_release.py", "docs/operations/android-direct-release.md", "docs/operations/android-release-1.0.0.json"]} />
+<SourceLinks paths={["scripts/build_android_release.py", "docs/operations/android-direct-release.md", "docs/operations/android-release-1.1.0.json"]} />

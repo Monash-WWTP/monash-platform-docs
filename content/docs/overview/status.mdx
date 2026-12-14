@@ -1,29 +1,33 @@
 ---
 title: "Current state and availability"
 description: "Separate implemented source, published artifacts and verified environment behavior."
-sourceRevision: 2facdee50e89eb909d1b6691b7ccaf240a4007c4
-lastVerified: 2026-11-29
+sourceRevision: bfe388048751438390c8056196d8a754429fff59
+lastVerified: 2026-12-14
 ---
 
 This manual pins a platform source revision in each page's metadata. The 22 October 2026 preparation audit is the latest local evidence; older screenshots and acceptance reports retain their historical dates. No entry is a live uptime guarantee.
 
 | Surface | Implemented source | Remaining acceptance |
 |---|---|---|
-| Dashboard | Monitoring, scenarios, administration, moderation and operational response | Production same-origin API/identity cutover and integrated accessibility acceptance |
-| CitizenFlood | Map-first v2 observations, flooding follow-ups, owner history, shared settings and OIDC/PKCE | Signed shared-API release, physical-device install/upgrade and interruption testing |
-| Shared backend | API-owned databases, private media, permissions, runs and identity events | Production mail, identity/storage qualification, capacity and disaster recovery |
+| Dashboard | Monitoring, scenarios, administration, moderation and operational response; live at `insighttwin.page` | Integrated accessibility acceptance |
+| CitizenFlood | Map-first v2 observations, flooding follow-ups, owner history, shared settings and OIDC/PKCE; 1.1.0 published | Physical-phone installation and interruption testing |
+| Shared backend | API-owned databases, private media, permissions, runs and identity events; live on one server | Capacity and disaster recovery; the owner chose to run without backups |
 | Scientific model | `effluent_v1` 1.4.1, deterministic illustrative outputs | Calibration, independent validation, uncertainty and separate decision-use authorization |
 
-The published legacy APK is a separate artifact. A newer source checkout does not switch that app's backend.
+## Live since 14 December 2026
 
-## Latest local evidence
+Checked on the live domain with temporary accounts, since deleted: registration, delivered verification and recovery emails, operator MFA, mobile sign-in, and submitting a report with a photo. Reports and photos stay private until reviewed.
+
+Two plants are configured. PETALING-MAWAR has 154 laboratory samples; NXP has none yet. Their capacity and process figures are labelled demo assumptions.
+
+## Earlier local evidence, October 2026
 
 The preparation audit records 246 Python tests passed with one optional legacy-source-checkout skip, 50 dashboard tests, 59 Flutter tests and clean analyzer/lint/build checks where supported. Migration/OpenAPI and repository/inventory checks passed. The research notebook executed against 154 public final-effluent samples. None of these results establishes scientific validity.
 
-Synthetic local staging on the new ARM64 server has working application/identity databases, private storage and API readiness. This is a new synthetic environment, not restoration of the former machine's private data. Public HTTPS health/placeholder routes are not a production API/account service, and further production rollout is paused. Real transactional email is not configured. The first release targets open public registration, so public abuse/capacity and identity enrollment protections remain launch requirements.
+Synthetic local staging on the new ARM64 server has working application/identity databases, private storage and API readiness. This is a new synthetic environment, not restoration of the former machine's private data. The first release targets open public registration, so public abuse/capacity and identity enrollment protections remain launch requirements.
 
 A local encrypted database restore reconciled 18 application and 230 identity tables. After an initial failure, investigation found and corrected a temporary-server readiness race in the restore helper; a regression and three real restores passed after the correction. The initial error did not expose enough diagnostics to prove its exact cause. A follow-up restored one synthetic PNG with matching SHA-256 and HTTP 403 for anonymous source/restored access; its post-fix local restore took 17.19 seconds. Off-server recovery, production-volume recovery, application ownership authorization and restored identity sign-in remain open.
 
-The standard Android AAPT2 binary cannot run on this ARM64 host. Flutter source checks passed, but the supported-host GitHub workflow subsequently passed the debug APK build on `804e4f8`. Signed release and physical-device acceptance remain open. See [release gates](/docs/operations/release-gates).
+The standard Android AAPT2 binary cannot run on this ARM64 host. Flutter source checks passed, but the supported-host GitHub workflow subsequently passed the debug APK build on `804e4f8`. Physical-device acceptance remains open. See [release gates](/docs/operations/release-gates).
 
-<SourceLinks paths={["docs/operations/production-readiness-2026-10-22.md", "docs/operations/toolchains.md", "docs/operations/android-release-1.0.0.json", "docs/science/VALIDATION.md"]} />
+<SourceLinks paths={["docs/operations/production-readiness-2026-10-22.md", "docs/operations/toolchains.md", "docs/operations/android-release-1.1.0.json", "docs/science/VALIDATION.md"]} />

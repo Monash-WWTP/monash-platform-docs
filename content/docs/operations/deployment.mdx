@@ -1,14 +1,14 @@
 ---
 title: "Deployment boundaries"
 description: "Build independently, route deliberately and qualify the intended environment."
-sourceRevision: 2facdee50e89eb909d1b6691b7ccaf240a4007c4
-lastVerified: 2026-11-29
+sourceRevision: bfe388048751438390c8056196d8a754429fff59
+lastVerified: 2026-12-14
 ---
 
-<Callout type="warn" title="Production acceptance is open">This is preparation guidance for implemented source, not a claim that the successor stack is publicly accepted. Confirm owners, domains, TLS, secrets, recovery and exact artifacts before cutover.</Callout>
+<Callout title="Live since 14 December 2026">The website is on Vercel and the API, identity service and photo storage are on one server without backups. See the [current status](/docs/overview/status).</Callout>
 
 <Tabs items={['Web platform','API and dependencies','Documentation']}><Tab value="Web platform">
-Build with `npm --prefix apps/dashboard ci` and `npm --prefix apps/dashboard run build` from the platform repository. Configure the host's root as `apps/dashboard` and output as `dist`. The checked-in Vercel rewrite still targets the legacy Render API; changing that target requires approved API routing and integrated cookie/CSRF/callback acceptance.
+Build with `npm --prefix apps/dashboard ci` and `npm --prefix apps/dashboard run build` from the platform repository. Configure the host's root as `apps/dashboard` and output as `dist`. The checked-in Vercel rewrite sends `/api` to `api.insighttwin.page`. Merging to the platform's `main` publishes the website, but does not update the server or the Android app.
 </Tab><Tab value="API and dependencies">
 Deploy the reviewed API with migrated application PostgreSQL, OIDC identity and private S3-compatible storage. Restrict database networking, inject secrets and qualify readiness, registration/recovery, operator MFA, report/photo/moderation and privacy. Pin images/artifacts and record migrations and rollback checkpoints.
 </Tab><Tab value="Documentation">
@@ -19,7 +19,7 @@ Follow the [production server setup guide](/docs/operations/production-server) f
 
 ## Known hosting evidence
 
-Historical hosting incidents are recorded in platform operations evidence. The previously misconfigured duplicate `dashboard` Vercel project was corrected; its older missing-package error is not a current failure. Successful static/preview deployments still do not establish an available successor API. Check the current PR and Vercel deployment for the exact release.
+Historical hosting incidents are recorded in platform operations evidence. The previously misconfigured duplicate `dashboard` Vercel project was corrected; its older missing-package error is not a current failure. Check the current PR and Vercel deployment for the exact release.
 
 ## Acceptance sequence
 
